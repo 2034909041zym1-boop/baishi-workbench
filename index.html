@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>《未定书名》· 轮回长生写作工作台</title>
+<title>《百世求道：从凡俗死局开始长生》· 写作工作台</title>
 <style>
 :root {
   --bg: #F6F3EC;
@@ -668,9 +668,9 @@ textarea {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-seal">散</div>
+      <div class="brand-seal">百</div>
       <div class="brand-text">
-        <div class="brand-title" id="headerTitle">《未定书名·百世对标新书》</div>
+        <div class="brand-title" id="headerTitle">《百世求道：从凡俗死局开始长生》</div>
         <div class="brand-sub" id="headerMeta">本地缓存就绪 · 空壳隐私模式</div>
       </div>
     </div>
@@ -874,7 +874,7 @@ textarea {
   function createEmptyData() {
     return {
       meta: {
-        title: "《未定书名·百世修长生对标新书》",
+        title: "《百世求道：从凡俗死局开始长生》",
         protagonistName: "",
         genre: "仙侠 / 轮回长生 / 务实轻喜剧智斗",
         targetLength: "",
@@ -1048,7 +1048,9 @@ textarea {
   }
 
   function updateHeader(statusNote) {
-    document.getElementById("headerTitle").textContent = data.meta.title || "《未定书名·百世对标新书》";
+    const displayTitle = data.meta.title || "《百世求道：从凡俗死局开始长生》";
+    document.getElementById("headerTitle").textContent = displayTitle;
+    document.title = displayTitle + " · 写作工作台";
     const chCount = data.chapters.length;
     const charCount = data.characters.length;
     const fsCount = data.foreshadows.length;
@@ -2217,7 +2219,7 @@ textarea {
     const a = document.createElement("a");
     const d = new Date();
     const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
-    const safeTitle = (data.meta.title || "新书工作台").replace(/[《》\s/\\:*?"<>|]/g, "");
+    const safeTitle = (data.meta.title || "百世求道").replace(/[《》\s/\\:*?"<>|]/g, "");
     a.href = url;
     a.download = `${safeTitle}_工作台存档_${stamp}.json`;
     document.body.appendChild(a);
