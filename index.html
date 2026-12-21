@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>《未定书名》· 轮回长生写作工作台</title>
+<style>
+:root {
+  --bg: #F6F3EC;
+  --surface: #FDFBF7;
+  --surface-alt: #EFECE3;
+  --border: #DDD7C9;
+  --text: #222629;
+  --text-muted: #666A6E;
+  --primary: #2D4F43;
+  --primary-hover: #1F3A31;
+  --primary-soft: rgba(45, 79, 67, 0.10);
+  --accent: #B8433E;
+  --accent-soft: rgba(184, 67, 62, 0.10);
+  --jade: #3A7D68;
+  --jade-soft: rgba(58, 125, 104, 0.12);
+  --gold: #9A6B2F;
+  --gold-soft: rgba(154, 107, 47, 0.12);
+  --shadow: 0 2px 10px rgba(34, 38, 41, 0.06);
+  --radius: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+}
+
+[data-theme="dark"] {
+  --bg: #13181B;
+  --surface: #1B2226;
+  --surface-alt: #232C31;
+  --border: #313D44;
+  --text: #E6E3DC;
+  --text-muted: #98A3A9;
+  --primary: #6EB59E;
+  --primary-hover: #8CCBB6;
+  --primary-soft: rgba(110, 181, 158, 0.16);
+  --accent: #E06C65;
+  --accent-soft: rgba(224, 108, 101, 0.16);
+  --jade: #62B59A;
+  --jade-soft: rgba(98, 181, 154, 0.16);
+  --gold: #D4A359;
+  --gold-soft: rgba(212, 163, 89, 0.16);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-seal {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  font-family: inherit;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn:hover { background: var(--surface-alt); }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-danger {
+  color: var(--accent);
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
+}
+
+.btn-sm {
+  padding: 4px 9px;
+  min-height: 30px;
+  font-size: 12px;
+}
+
+.btn-icon {
+  padding: 6px 8px;
+  min-width: 36px;
+}
+
+/* Tabs */
+.tabbar-wrap {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 57px;
+  z-index: 35;
+}
+
+.tabbar {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 6px 10px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tabbar::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 36px;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Main container */
+.main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 14px 64px;
+}
+
+/* Shell Banner */
+.shell-banner {
+  background: var(--primary-soft);
+  border: 1px dashed var(--primary);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.shell-banner.hidden { display: none; }
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+}
+
+.field {
+  margin-bottom: 10px;
+}
+.field:last-child { margin-bottom: 0; }
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 14.5px;
+  font-family: inherit;
+  line-height: 1.55;
+  transition: border-color 0.15s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+/* Filter Pills & Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-input {
+  flex: 1 1 180px;
+  min-width: 140px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  padding: 5px 11px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  cursor: pointer;
+  min-height: 32px;
+  font-family: inherit;
+}
+
+.pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-primary { background: var(--primary-soft); color: var(--primary); }
+.badge-accent { background: var(--accent-soft); color: var(--accent); }
+.badge-jade { background: var(--jade-soft); color: var(--jade); }
+.badge-gold { background: var(--gold-soft); color: var(--gold); }
+
+/* Accordion */
+.acc-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.acc-head {
+  width: 100%;
+  border: none;
+  background: var(--surface);
+  color: var(--text);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  min-height: 46px;
+}
+
+.acc-head:hover { background: var(--surface-alt); }
+
+.acc-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--primary);
+}
+
+.acc-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.acc-body {
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+}
+.item-card:last-child { margin-bottom: 0; }
+
+.item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.item-head-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.item-summary-preview {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.item-edit-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Draft Editor */
+.draft-textarea {
+  min-height: 420px;
+  font-size: 16px;
+  line-height: 1.85;
+  padding: 14px;
+}
+
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stat-chip {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+/* Checklist */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  margin-bottom: 8px;
+}
+
+.check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Modal & PIN Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 20, 24, 0.68);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.overlay.hidden { display: none; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 85vh;
+  max-height: 85dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  margin: auto 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.modal p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--primary);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 24px;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 120;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 520px) {
+  .hide-xs { display: none; }
+  .topbar-inner { padding: 8px 10px; }
+  .main { padding: 10px 10px 64px; }
+}
+
+/* ==================== v3.3 溯源透视镜 UI ==================== */
+.prov-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 10px 12px; margin-bottom: 10px;
+  border-radius: 10px; border: 1px solid var(--border, #e2e8f0);
+  background: var(--bg-soft, rgba(148,163,184,0.08));
+}
+.prov-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.prov-filter-btn {
+  padding: 4px 9px; border-radius: 999px; font-size: 12px; cursor: pointer;
+  border: 1px solid var(--border, #cbd5e1); background: var(--card, #fff); color: var(--text, #1e293b);
+  transition: all .15s;
+}
+.prov-filter-btn.active {
+  background: var(--primary, #2563eb); color: #fff; border-color: var(--primary, #2563eb);
+}
+.prov-list { display: flex; flex-direction: column; gap: 8px; max-height: 70vh; overflow-y: auto; padding-right: 4px; }
+.prov-row {
+  position: relative; border-radius: 8px; padding: 10px 12px;
+  border: 1px solid var(--border, #e2e8f0); border-left-width: 5px;
+  background: var(--card, #fff); transition: box-shadow .15s, background .15s;
+}
+.prov-row[data-ptype="vault_ref"] { border-left-color: #16a34a; }
+.prov-row[data-ptype="fact_grounded"] { border-left-color: #2563eb; }
+.prov-row[data-ptype="ai_original"] { border-left-color: #94a3b8; }
+.prov-row[data-ptype="ai_risk"] { border-left-color: #eab308; background: rgba(250, 204, 21, 0.09); }
+.prov-row.is-pinned { box-shadow: inset 0 0 0 1px rgba(22,163,74,0.45); }
+.prov-row.is-rework { box-shadow: inset 0 0 0 1.5px rgba(239,68,68,0.65); background: rgba(239,68,68,0.05); }
+.prov-row-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;
+}
+.prov-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.prov-pid { font-family: ui-monospace, monospace; font-weight: 700; opacity: 0.72; }
+.prov-badge {
+  display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; cursor: pointer; user-select: none;
+}
+.prov-badge.vault_ref { background: rgba(22,163,74,0.14); color: #15803d; }
+.prov-badge.fact_grounded { background: rgba(37,99,235,0.14); color: #1d4ed8; }
+.prov-badge.ai_original { background: rgba(148,163,184,0.18); color: #475569; }
+.prov-badge.ai_risk { background: rgba(234,179,8,0.22); color: #a16207; }
+[data-theme="dark"] .prov-badge.vault_ref { color: #86efac; }
+[data-theme="dark"] .prov-badge.fact_grounded { color: #93c5fd; }
+[data-theme="dark"] .prov-badge.ai_original { color: #cbd5e1; }
+[data-theme="dark"] .prov-badge.ai_risk { color: #fde047; }
+.prov-len { font-size: 11px; opacity: 0.6; }
+.prov-actions { display: flex; gap: 6px; align-items: center; }
+.prov-act-btn {
+  padding: 2px 8px; font-size: 11px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border, #cbd5e1); background: transparent; color: var(--text, #334155);
+}
+.prov-act-btn.active-pin { background: #16a34a; color: #fff; border-color: #16a34a; }
+.prov-act-btn.active-rework { background: #dc2626; color: #fff; border-color: #dc2626; }
+.prov-text { font-size: 15px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+.prov-ref-drawer {
+  display: none; margin-top: 8px; padding: 9px 11px; border-radius: 7px; font-size: 12.5px; line-height: 1.6;
+  background: var(--bg-soft, rgba(15,23,42,0.05)); border: 1px dashed var(--border, #94a3b8);
+}
+.prov-ref-drawer.open { display: block; }
+.prov-ref-title { font-weight: 700; margin-bottom: 4px; font-size: 12px; }
+.prov-ref-body { white-space: pre-wrap; opacity: 0.92; }
+.prov-note-input {
+  width: 100%; margin-top: 6px; padding: 5px 8px; font-size: 12px; border-radius: 6px;
+  border: 1px solid rgba(220,38,38,0.4); background: var(--card, #fff); color: var(--text, #1e293b);
+}
+.btn-lens-active { background: #0f766e !important; color: #fff !important; border-color: #0f766e !important; }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-seal">散</div>
+      <div class="brand-text">
+        <div class="brand-title" id="headerTitle">《未定书名·百世对标新书》</div>
+        <div class="brand-sub" id="headerMeta">本地缓存就绪 · 空壳隐私模式</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-sm" id="btnCloud" title="GitHub 私有仓库云同步">☁️ 云同步</button>
+      <button class="btn btn-sm" id="btnSync" title="剪贴板粘贴导入与一键复制">剪贴板</button>
+      <button class="btn btn-sm" id="btnImport" title="导入 JSON 存档">导入</button>
+      <button class="btn btn-primary btn-sm" id="btnExport" title="导出 JSON 存档">导出</button>
+      <button class="btn btn-icon btn-sm" id="btnSettings" title="密码锁与设置">🔒</button>
+      <button class="btn btn-icon btn-sm" id="btnTheme" title="切换日间/墨玉夜间模式">🌙</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar-wrap">
+  <div class="tabbar" id="tabbar">
+    <button class="tab-btn active" data-tab="meta">1. 核心设定</button>
+    <button class="tab-btn" data-tab="characters">2. 人物档案</button>
+    <button class="tab-btn" data-tab="volumes">3. 卷纲规划</button>
+    <button class="tab-btn" data-tab="chapters">4. 章节细纲</button>
+    <button class="tab-btn" data-tab="foreshadows">5. 伏笔与错题</button>
+    <button class="tab-btn" data-tab="draft">6. 当前正文</button>
+    <button class="tab-btn" data-tab="chronicle">7. 纪事簿</button>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="shell-banner" id="shellBanner">
+    <div>
+      <strong>隐私空壳模式</strong>：本页面源码不含任何剧情与草稿。请点击【导入】载入你的 <code>.json</code> 存档，所有数据仅保存在本机浏览器缓存中。
+    </div>
+    <button class="btn btn-primary btn-sm" id="btnBannerImport">立即导入 .json 存档</button>
+  </div>
+
+  <div id="tabContent"></div>
+</main>
+
+<input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+
+<!-- PIN Unlock Overlay -->
+<div class="overlay hidden" id="pinOverlay">
+  <div class="modal">
+    <h3>工作台访问验证</h3>
+    <p>请输入访问 PIN 码以解锁本地存档（默认 112233）。</p>
+    <div class="field">
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="输入 PIN 码" autocomplete="off">
+    </div>
+    <div id="pinError" style="color:var(--accent);font-size:12.5px;min-height:18px;"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btnPinUnlock">解锁进入</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Clipboard Sync Modal -->
+<div class="overlay hidden" id="syncOverlay">
+  <div class="modal" style="max-width:560px;">
+    <h3>剪贴板快速同步（免下载文件）</h3>
+    <p>把 AI 给的【增量更新 JSON】直接粘贴进下方即可合并，不覆盖原有 159 章存档；改完稿也可一键复制本章 JSON 发回给 AI。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;">
+      <button class="btn btn-primary btn-sm" id="btnCopyCurrentJson">📋 复制当前章节 JSON</button>
+      <button class="btn btn-sm" id="btnCopyFullJson">📋 复制全量存档 JSON</button>
+      <button class="btn btn-sm" id="btnReadClipboard">📥 读取剪贴板</button>
+    </div>
+    <div class="field">
+      <label>粘贴 JSON 内容（支持带 ```json 代码块，自动清理）</label>
+      <textarea id="pasteJsonInput" rows="7" placeholder="长按粘贴 AI 发来的增量 JSON 或完整存档 JSON..." style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;"></textarea>
+    </div>
+    <div class="modal-actions" style="flex-wrap:wrap;gap:8px;">
+      <button class="btn btn-sm" id="btnCloseSync">关闭</button>
+      <button class="btn btn-sm" id="btnPasteOverwrite">全量覆盖导入</button>
+      <button class="btn btn-primary btn-sm" id="btnPasteMerge">智能合并导入（推荐）</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Cloud Sync Modal (Google Drive Auto-Save + GitHub Private Backup) -->
+<div class="overlay hidden" id="cloudOverlay">
+  <div class="modal" style="max-width:560px;">
+    <h3>☁️ 云端同步（Google Drive 自动存 + GitHub 备用）</h3>
+    <p>推荐配置 <strong>Google Drive 自动同步</strong>：改稿停顿 5 秒自动存入你自己的 Drive 文件夹（<code>新书_工作台存档</code>），电脑、手机与 Gemini 都能直接读取最新进度。</p>
+
+    <div style="border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--bg);margin-bottom:12px;">
+      <div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px;">📁 Google Drive 自动同步（推荐）</div>
+      <div id="driveStatusBar" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.5;">尚未配置 Google Drive 同步网址（只需部署一次 Apps Script，永久免重新授权）</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <button class="btn btn-primary btn-sm" id="btnDrivePull" style="flex:1;min-width:140px;">⬇️ 从 Drive 拉取最新</button>
+        <button class="btn btn-sm" id="btnDrivePush" style="flex:1;min-width:140px;">⬆️ 立即存入 Drive</button>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);cursor:pointer;margin-bottom:8px;">
+        <input type="checkbox" id="driveAutoSaveChk" checked>
+        <span>编辑停顿 5 秒后自动存入 Google Drive</span>
+      </label>
+      <details id="driveConfigDetails" style="border-top:1px dashed var(--border);padding-top:8px;margin-top:6px;">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink);">⚙️ Drive 同步配置（每台设备填一次）</summary>
+        <div style="margin-top:8px;">
+          <div class="field">
+            <label>Google Apps Script Web App 网址（以 /exec 结尾）</label>
+            <input type="url" id="driveUrlInput" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>同步密钥（默认 112233，需与脚本内 SECRET_KEY 一致）</label>
+            <input type="password" id="driveSecretInput" placeholder="112233" autocomplete="off">
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:8px;">
+            <button class="btn btn-sm" id="btnCopyGasCode">📋 复制 Apps Script 代码</button>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-danger btn-sm" id="btnDriveClear">清除</button>
+              <button class="btn btn-primary btn-sm" id="btnDriveSave">保存配置</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <details style="border:1px solid var(--border);border-radius:12px;padding:10px 14px;background:var(--bg);">
+      <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);">🐙 GitHub 私有仓库同步（备用）</summary>
+      <div style="margin-top:10px;">
+        <div id="cloudStatusBar" style="font-size:12.5px;color:var(--muted);margin:0 0 10px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);">尚未配置 Token（配置一次即可长期使用）</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <button class="btn btn-primary btn-sm" id="btnCloudPull" style="flex:1;min-width:130px;">⬇️ 从 GitHub 拉取</button>
+          <button class="btn btn-sm" id="btnCloudPush" style="flex:1;min-width:130px;">⬆️ 推送到 GitHub</button>
+        </div>
+        <details id="cloudConfigDetails" style="border-top:1px dashed var(--border);padding-top:8px;">
+          <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink);">⚙️ GitHub Token 配置</summary>
+          <div style="margin-top:8px;">
+            <div class="field">
+              <label>私有仓库（owner/repo）</label>
+              <input type="text" id="cloudRepoInput" placeholder="2034909041zym1-boop/baishi-workbench-data">
+            </div>
+            <div class="field">
+              <label>存档文件名</label>
+              <input type="text" id="cloudPathInput" placeholder="archive.json">
+            </div>
+            <div class="field">
+              <label>GitHub Personal Access Token</label>
+              <input type="password" id="cloudTokenInput" placeholder="ghp_... 或 github_pat_..." autocomplete="off">
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+              <button class="btn btn-danger btn-sm" id="btnCloudClear">清除 Token</button>
+              <button class="btn btn-primary btn-sm" id="btnCloudSave">保存配置</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <div class="modal-actions" style="margin-top:14px;">
+      <button class="btn btn-sm" id="btnCloseCloud">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="overlay hidden" id="settingsOverlay">
+  <div class="modal">
+    <h3>密码锁与本地存储设置</h3>
+    <div class="check-row" style="margin-bottom:12px;">
+      <input type="checkbox" id="chkPinEnabled">
+      <div>
+        <div style="font-weight:600;font-size:14px;">启用打开时 PIN 码锁</div>
+        <div style="font-size:12px;color:var(--text-muted);">开启后，每次刷新或重新打开页面需输入 PIN 码。</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="inputNewPin">自定义访问 PIN 码</label>
+      <input type="text" id="inputNewPin" inputmode="numeric" placeholder="例如 112233">
+    </div>
+    <div class="field" style="font-size:12.5px;color:var(--text-muted);" id="storageInfo"></div>
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button class="btn btn-danger btn-sm" id="btnClearLocal">清空本机缓存</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm" id="btnSettingsClose">取消</button>
+        <button class="btn btn-primary btn-sm" id="btnSettingsSave">保存设置</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="overlay hidden" id="confirmOverlay">
+  <div class="modal">
+    <h3 id="confirmTitle">确认操作</h3>
+    <p id="confirmMessage"></p>
+    <div class="modal-actions">
+      <button class="btn btn-sm" id="btnConfirmCancel">取消</button>
+      <button class="btn btn-danger btn-sm" id="btnConfirmOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "baishi_newbook_workbench_v1_data";
+  const PREFS_KEY = "baishi_newbook_workbench_v1_prefs";
+
+  function createEmptyData() {
+    return {
+      meta: {
+        title: "《未定书名·百世修长生对标新书》",
+        protagonistName: "",
+        genre: "仙侠 / 轮回长生 / 务实轻喜剧智斗",
+        targetLength: "",
+        logline: "",
+        openingQuestion: "",
+        mainLine: "",
+        subLine: "",
+        endingHook: ""
+      },
+      characters: [],
+      volumes: [],
+      chapters: [],
+      foreshadows: [],
+      currentDraft: {
+        num: "第1章",
+        title: "",
+        status: "草稿中",
+        notes: "",
+        content: ""
+      },
+      accessPin: "112233",
+      chronicleBook: {
+        currentAnchor: "",
+        protagonistState: {
+          locationAndPersona: "",
+          realmAndArts: "",
+          injuriesAndRisks: "",
+          livelihoodAndAssets: "",
+          items: "",
+          activeDebtsAndGoals: ""
+        },
+        volumeSummary: "",
+        unitSummary: "",
+        leaves: [],
+        npcProfiles: []
+      },
+      craftChecklist: []
+    };
+  }
+
+  let data = createEmptyData();
+  let prefs = { theme: "light", pinEnabled: false };
+  let activeTab = "meta";
+  let saveTimer = null;
+  let confirmCallback = null;
+
+  // View UI states (preserve expanded units/items without touching underlying data)
+  const uiState = {
+    charFaction: "all",
+    charQuery: "",
+    charExpanded: {},
+    chapQuery: "",
+    chapOpenUnits: {},
+    chapExpandedItems: {},
+    leafQuery: "",
+    leafOpenUnits: {},
+    leafExpandedItems: {},
+    fsFilter: "all",
+    npcQuery: "",
+    npcExpanded: {},
+    unitSummaryOpen: false,
+    volSummaryOpen: true
+  };
+
+  function safeGetStorage(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSetStorage(key, val) {
+    try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; }
+  }
+  function safeRemoveStorage(key) {
+    try { window.localStorage.removeItem(key); } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  function openConfirm(title, message, onOk) {
+    document.getElementById("confirmTitle").textContent = title;
+    document.getElementById("confirmMessage").textContent = message;
+    confirmCallback = onOk;
+    document.getElementById("confirmOverlay").classList.remove("hidden");
+  }
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function normalizeData(raw) {
+    const base = createEmptyData();
+    if (!raw || typeof raw !== "object") return base;
+    window.__rawArchive = typeof structuredClone === "function" ? structuredClone(raw) : JSON.parse(JSON.stringify(raw));
+    const rawBook = raw.chronicleBook || raw.chronicleBook || {};
+    const rawPs = rawBook.protagonistState || {};
+    const mergedPs = Object.assign({}, base.chronicleBook.protagonistState, rawPs, {
+      locationAndPersona: rawPs.locationAndPersona ?? rawPs.timeAxis ?? "",
+      realmAndArts: rawPs.realmAndArts ?? rawPs.academic ?? "",
+      injuriesAndRisks: rawPs.injuriesAndRisks ?? rawPs.pressure ?? "",
+      livelihoodAndAssets: rawPs.livelihoodAndAssets ?? rawPs.sideHustle ?? "",
+      items: rawPs.items ?? "",
+      activeDebtsAndGoals: rawPs.activeDebtsAndGoals ?? rawPs.pending ?? ""
+    });
+    return Object.assign({}, raw, {
+      meta: Object.assign(base.meta, raw.meta || {}),
+      characters: Array.isArray(raw.characters) ? raw.characters : [],
+      volumes: Array.isArray(raw.volumes) ? raw.volumes : [],
+      chapters: Array.isArray(raw.chapters) ? raw.chapters : [],
+      foreshadows: Array.isArray(raw.foreshadows) ? raw.foreshadows : [],
+      currentDraft: Object.assign({}, base.currentDraft, raw.currentDraft || {}),
+      accessPin: raw.accessPin ? String(raw.accessPin) : "112233",
+      chronicleBook: Object.assign({}, rawBook, {
+        currentAnchor: rawBook.currentAnchor || "",
+        protagonistState: mergedPs,
+        volumeSummary: rawBook.volumeSummary || "",
+        unitSummary: rawBook.unitSummary || "",
+        leaves: Array.isArray(rawBook.leaves) ? rawBook.leaves : [],
+        npcProfiles: Array.isArray(rawBook.npcProfiles) ? rawBook.npcProfiles : []
+      }),
+      craftChecklist: Array.isArray(raw.craftChecklist) ? raw.craftChecklist : []
+    });
+  }
+
+  function initDefaultOpenUnits() {
+    const chUnits = Math.ceil((data.chapters.length || 1) / 10);
+    const lvUnits = Math.ceil((data.chronicleBook.leaves.length || 1) / 10);
+    uiState.chapOpenUnits = {};
+    uiState.leafOpenUnits = {};
+    if (chUnits > 0) uiState.chapOpenUnits[chUnits - 1] = true;
+    if (lvUnits > 0) uiState.leafOpenUnits[lvUnits - 1] = true;
+  }
+
+  function loadAll() {
+    const rawPrefs = safeGetStorage(PREFS_KEY);
+    if (rawPrefs) {
+      try { prefs = Object.assign(prefs, JSON.parse(rawPrefs)); } catch (e) {}
+    }
+    applyTheme();
+
+    const rawData = safeGetStorage(STORAGE_KEY);
+    if (rawData) {
+      try { data = normalizeData(JSON.parse(rawData)); } catch (e) { data = createEmptyData(); }
+    }
+    initDefaultOpenUnits();
+    updateHeader();
+
+    if (prefs.pinEnabled && data.accessPin) {
+      document.getElementById("pinOverlay").classList.remove("hidden");
+    }
+  }
+
+  function scheduleSave() {
+    const metaEl = document.getElementById("headerMeta");
+    metaEl.textContent = "正在保存本地缓存...";
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const jsonStr = JSON.stringify(data);
+      const ok = safeSetStorage(STORAGE_KEY, jsonStr);
+      updateHeader(ok ? "已自动保存" : "缓存空间不足，请及时导出 JSON");
+      if (ok && typeof scheduleDriveAutoSave === "function") scheduleDriveAutoSave();
+    }, 750);
+  }
+
+  function updateHeader(statusNote) {
+    document.getElementById("headerTitle").textContent = data.meta.title || "《未定书名·百世对标新书》";
+    const chCount = data.chapters.length;
+    const charCount = data.characters.length;
+    const fsCount = data.foreshadows.length;
+    const isEmpty = chCount === 0 && charCount === 0 && !data.meta.logline;
+    document.getElementById("shellBanner").classList.toggle("hidden", !isEmpty);
+
+    const sub = isEmpty
+      ? "空壳隐私模式 · 请导入 .json 存档"
+      : `${chCount} 章 · ${charCount} 角色 · ${fsCount} 伏笔${statusNote ? " · " + statusNote : ""}`;
+    document.getElementById("headerMeta").textContent = sub;
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", prefs.theme);
+    document.getElementById("btnTheme").textContent = prefs.theme === "dark" ? "☀️" : "🌙";
+  }
+
+  function classifyFaction(charObj) {
+    const blob = (charObj.name || "") + " " + (charObj.role || "") + " " + (charObj.surfaceTag || "");
+    if (blob.includes("已伏诛") || blob.includes("已废") || blob.includes("已故") || blob.includes("已逝") || blob.includes("前世") || blob.includes("退场")) return "exited";
+    if (blob.includes("主角") || blob.includes("同门") || blob.includes("师父") || blob.includes("师尊") || blob.includes("道侣") || blob.includes("亲友") || blob.includes("盟友") || blob.includes("己方")) return "ally";
+    if (blob.includes("朝廷") || blob.includes("世家") || blob.includes("皇室") || blob.includes("知县") || blob.includes("知府") || blob.includes("官府") || blob.includes("凡俗") || blob.includes("王朝")) return "mortal";
+    return "other";
+  }
+
+  function findNpcByName(name) {
+    return data.chronicleBook.npcProfiles.find(n => n.name === name);
+  }
+
+  function isProtagonistChar(charObj) {
+    if (!charObj) return false;
+    const pName = (data.meta && data.meta.protagonistName || "").trim();
+    if (pName && charObj.name === pName) return true;
+    return String(charObj.role || "").includes("主角");
+  }
+
+  function ensureNpcSync(charObj) {
+    if (!charObj || isProtagonistChar(charObj)) return null;
+    let npc = findNpcByName(charObj.name);
+    if (!npc) {
+      npc = {
+        id: "npc-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+        name: charObj.name,
+        outer: "待补充",
+        inner: "待作者确认",
+        status: "",
+        knowledge: charObj.arc || ""
+      };
+      data.chronicleBook.npcProfiles.push(npc);
+    }
+    return npc;
+  }
+
+  function render() {
+    const root = document.getElementById("tabContent");
+    if (activeTab === "meta") renderMeta(root);
+    else if (activeTab === "characters") renderCharacters(root);
+    else if (activeTab === "volumes") renderVolumes(root);
+    else if (activeTab === "chapters") renderChapters(root);
+    else if (activeTab === "foreshadows") renderForeshadows(root);
+    else if (activeTab === "draft") renderDraft(root);
+    else if (activeTab === "chronicle") renderChronicle(root);
+  }
+
+  // 1. Meta Tab
+  function renderMeta(root) {
+    const m = data.meta;
+    root.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">核心设定与题眼</h2>
+          <span class="badge badge-primary">全书总纲</span>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>书名（定名后随时修改）</label><input type="text" data-meta="title" value="${escapeHtml(m.title)}"></div>
+          <div class="field"><label>主角姓名（联动角色卡与状态卡）</label><input type="text" data-meta="protagonistName" placeholder="如：待定" value="${escapeHtml(m.protagonistName || "")}"></div>
+          <div class="field"><label>题材定位</label><input type="text" data-meta="genre" value="${escapeHtml(m.genre)}"></div>
+        </div>
+        <div class="field"><label>篇幅与进度</label><input type="text" data-meta="targetLength" value="${escapeHtml(m.targetLength)}"></div>
+        <div class="field"><label>一句话核心卖点（Logline）</label><textarea data-meta="logline">${escapeHtml(m.logline)}</textarea></div>
+        <div class="field"><label>开篇题眼 / 核心钩子</label><textarea data-meta="openingQuestion">${escapeHtml(m.openingQuestion)}</textarea></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">明暗主线与终局方向</h2></div>
+        <div class="field"><label>明线（主角核心目标与进度）</label><textarea data-meta="mainLine">${escapeHtml(m.mainLine)}</textarea></div>
+        <div class="field"><label>副线（宗门 / 朝堂 / 诸宗暗流）</label><textarea data-meta="subLine">${escapeHtml(m.subLine)}</textarea></div>
+        <div class="field"><label>终局方向</label><textarea data-meta="endingHook">${escapeHtml(m.endingHook)}</textarea></div>
+      </div>
+    `;
+    root.querySelectorAll("[data-meta]").forEach(el => {
+      el.addEventListener("input", () => {
+        data.meta[el.dataset.meta] = el.value;
+        if (el.dataset.meta === "title") updateHeader();
+        scheduleSave();
+      });
+    });
+  }
+
+  // 2. Characters Tab
+  function renderCharacters(root) {
+    const q = uiState.charQuery.trim().toLowerCase();
+    const fac = uiState.charFaction;
+
+    const list = data.characters.map((c, idx) => ({ c, idx })).filter(({ c }) => {
+      if (fac !== "all" && classifyFaction(c) !== fac) return false;
+      if (q) {
+        const hay = `${c.name} ${c.role} ${c.surfaceTag} ${c.hiddenFlaw} ${c.arc}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const facCounts = { all: data.characters.length, ally: 0, mortal: 0, other: 0, exited: 0 };
+    data.characters.forEach(c => { facCounts[classifyFaction(c)]++; });
+
+    let cardsHtml = "";
+    if (list.length === 0) {
+      cardsHtml = `<div class="empty-state">暂无匹配角色。可导入存档或点击右上角新增角色卡。</div>`;
+    } else {
+      cardsHtml = list.map(({ c, idx }) => {
+        const isOpen = !!uiState.charExpanded[c.id || idx];
+        const npc = findNpcByName(c.name);
+        const outerText = isProtagonistChar(c) ? "主角本人" : (npc ? npc.outer : "未关联");
+        const innerText = isProtagonistChar(c) ? "主角本人" : (npc ? npc.inner : "待作者确认");
+        const statusText = npc ? npc.status : "";
+        const key = escapeHtml(c.id || String(idx));
+
+        return `
+          <div class="item-card">
+            <div class="item-head" data-toggle-char="${key}">
+              <div style="min-width:0;">
+                <div class="item-head-title">${escapeHtml(c.name || "未命名角色")} <span class="badge badge-primary" style="margin-left:4px;">${escapeHtml((c.role || "").split("/")[0].trim() || "角色")}</span></div>
+                <div class="item-summary-preview">${escapeHtml(c.role || "")}${statusText ? " · " + escapeHtml(statusText) : ""}</div>
+              </div>
+              <span style="font-size:12px;color:var(--text-muted);flex-shrink:0;">${isOpen ? "收起 ▲" : "展开 ▼"}</span>
+            </div>
+            ${isOpen ? `
+              <div class="item-edit-body">
+                <div class="grid-2">
+                  <div class="field"><label>姓名</label><input type="text" data-cidx="${idx}" data-cfield="name" value="${escapeHtml(c.name)}"></div>
+                  <div class="field"><label>身份 / 处境</label><input type="text" data-cidx="${idx}" data-cfield="role" value="${escapeHtml(c.role)}"></div>
+                </div>
+                <div class="field"><label>正向生活画像（出身 / 服化道 / 习惯）</label><textarea data-cidx="${idx}" data-cfield="surfaceTag">${escapeHtml(c.surfaceTag)}</textarea></div>
+                <div class="field"><label>典型台词示例（原文原话防 OOC）</label><textarea data-cidx="${idx}" data-cfield="hiddenFlaw">${escapeHtml(c.hiddenFlaw)}</textarea></div>
+                <div class="field"><label>核心驱动</label><textarea data-cidx="${idx}" data-cfield="motivation">${escapeHtml(c.motivation)}</textarea></div>
+                ${!isProtagonistChar(c) ? `
+                  <div class="grid-2">
+                    <div class="field"><label>表面好感 / 态度（同步纪事簿）</label><input type="text" data-cidx="${idx}" data-npcfield="outer" value="${escapeHtml(outerText)}"></div>
+                    <div class="field"><label>潜在好感 / 真实分量（同步纪事簿）</label><input type="text" data-cidx="${idx}" data-npcfield="inner" value="${escapeHtml(innerText)}"></div>
+                  </div>
+                  <div class="field"><label>当前状态与所在位置（同步纪事簿）</label><input type="text" data-cidx="${idx}" data-npcfield="status" value="${escapeHtml(statusText)}"></div>
+                ` : ""}
+                <div class="field"><label>独立视野包（仅限该角色亲见亲闻，同步纪事簿）</label><textarea style="min-height:110px;" data-cidx="${idx}" data-cfield="arc">${escapeHtml(c.arc)}</textarea></div>
+                <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                  <button class="btn btn-danger btn-sm" data-del-char="${idx}">删除此角色卡</button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    root.innerHTML = `
+      <div class="toolbar">
+        <input type="text" class="search-input" id="charSearch" placeholder="搜索角色名、身份、台词或视野..." value="${escapeHtml(uiState.charQuery)}">
+        <button class="btn btn-primary btn-sm" id="btnAddChar">+ 新增角色</button>
+      </div>
+      <div class="pills" id="charFactions">
+        <button class="pill ${fac === "all" ? "active" : ""}" data-fac="all">全部 (${facCounts.all})</button>
+        <button class="pill ${fac === "ally" ? "active" : ""}" data-fac="ally">己方·同门与亲友 (${facCounts.ally})</button>
+        <button class="pill ${fac === "mortal" ? "active" : ""}" data-fac="mortal">凡俗·朝堂与世家 (${facCounts.mortal})</button>
+        <button class="pill ${fac === "other" ? "active" : ""}" data-fac="other">仙道诸宗与各方势力 (${facCounts.other})</button>
+        <button class="pill ${fac === "exited" ? "active" : ""}" data-fac="exited">已退场 / 前世故人 (${facCounts.exited})</button>
+      </div>
+      ${cardsHtml}
+    `;
+
+    document.getElementById("charSearch").addEventListener("input", e => {
+      uiState.charQuery = e.target.value;
+      renderCharacters(root);
+    });
+    document.getElementById("btnAddChar").addEventListener("click", () => {
+      const id = "char-" + Date.now();
+      data.characters.unshift({
+        id,
+        name: "新角色",
+        role: "",
+        surfaceTag: "【生活画像】",
+        hiddenFlaw: "【典型台词示例】",
+        motivation: "【核心驱动】",
+        arc: "【独立视野包】"
+      });
+      uiState.charExpanded[id] = true;
+      scheduleSave();
+      renderCharacters(root);
+    });
+    root.querySelectorAll("[data-fac]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        uiState.charFaction = btn.dataset.fac;
+        renderCharacters(root);
+      });
+    });
+    root.querySelectorAll("[data-toggle-char]").forEach(el => {
+      el.addEventListener("click", () => {
+        const k = el.dataset.toggleChar;
+        uiState.charExpanded[k] = !uiState.charExpanded[k];
+        renderCharacters(root);
+      });
+    });
+    root.querySelectorAll("[data-cfield]").forEach(el => {
+      el.addEventListener("input", () => {
+        const idx = Number(el.dataset.cidx);
+        const f = el.dataset.cfield;
+        const oldName = data.characters[idx].name;
+        data.characters[idx][f] = el.value;
+        if (f === "arc") {
+          const npc = findNpcByName(data.characters[idx].name);
+          if (npc) npc.knowledge = el.value;
+        } else if (f === "name") {
+          const npc = findNpcByName(oldName);
+          if (npc) npc.name = el.value;
+        }
+        scheduleSave();
+      });
+    });
+    root.querySelectorAll("[data-npcfield]").forEach(el => {
+      el.addEventListener("input", () => {
+        const idx = Number(el.dataset.cidx);
+        const npc = ensureNpcSync(data.characters[idx]);
+        if (npc) {
+          npc[el.dataset.npcfield] = el.value;
+          scheduleSave();
+        }
+      });
+    });
+    root.querySelectorAll("[data-del-char]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.delChar);
+        const cname = data.characters[idx].name;
+        openConfirm("删除角色卡", `确定要删除「${cname}」的角色卡吗？`, () => {
+          data.characters.splice(idx, 1);
+          data.chronicleBook.npcProfiles = data.chronicleBook.npcProfiles.filter(n => n.name !== cname);
+          scheduleSave();
+          renderCharacters(root);
+          showToast("已删除角色卡");
+        });
+      });
+    });
+  }
+
+  // 3. Volumes Tab
+  function renderVolumes(root) {
+    let html = `
+      <div class="toolbar">
+        <div style="font-weight:700;color:var(--primary);font-family:var(--font-serif);font-size:16px;">分卷规划与原书文风指纹</div>
+        <button class="btn btn-primary btn-sm" id="btnAddVol" style="margin-left:auto;">+ 新增分卷</button>
+      </div>
+    `;
+    if (data.volumes.length === 0) {
+      html += `<div class="empty-state">暂无分卷规划，请导入存档或新增分卷。</div>`;
+    } else {
+      html += data.volumes.map((v, vIdx) => {
+        const beatsHtml = (v.beats || []).map((b, bIdx) => `
+          <div class="item-card" style="margin-bottom:8px;">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+              <input type="text" style="max-width:140px;font-weight:600;" data-vidx="${vIdx}" data-bidx="${bIdx}" data-bfield="tag" value="${escapeHtml(b.tag)}">
+              <button class="btn btn-danger btn-sm" style="margin-left:auto;" data-del-beat="${vIdx}:${bIdx}">删除</button>
+            </div>
+            <textarea data-vidx="${vIdx}" data-bidx="${bIdx}" data-bfield="text">${escapeHtml(b.text)}</textarea>
+          </div>
+        `).join("");
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">${escapeHtml(v.title || "未命名分卷")}</h3>
+              <span class="badge badge-jade">${escapeHtml(v.status || "规划中")}</span>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>卷名</label><input type="text" data-vidx="${vIdx}" data-vfield="title" value="${escapeHtml(v.title)}"></div>
+              <div class="field"><label>当前状态</label><input type="text" data-vidx="${vIdx}" data-vfield="status" value="${escapeHtml(v.status)}"></div>
+            </div>
+            <div class="field"><label>时间段与主舞台</label><input type="text" data-vidx="${vIdx}" data-vfield="stage" value="${escapeHtml(v.stage)}"></div>
+            <div class="field"><label>本卷核心目标</label><textarea data-vidx="${vIdx}" data-vfield="goal">${escapeHtml(v.goal)}</textarea></div>
+            <div class="field"><label>原书文风指纹（续写基准）</label><textarea style="min-height:110px;" data-vidx="${vIdx}" data-vfield="anchorBorrow">${escapeHtml(v.anchorBorrow)}</textarea></div>
+            <div class="card-header" style="margin-top:12px;">
+              <strong style="font-size:14px;">阶段节点 / 10章单元脉络 (${(v.beats || []).length})</strong>
+              <button class="btn btn-sm" data-add-beat="${vIdx}">+ 添加阶段节点</button>
+            </div>
+            ${beatsHtml}
+          </div>
+        `;
+      }).join("");
+    }
+    root.innerHTML = html;
+
+    document.getElementById("btnAddVol").addEventListener("click", () => {
+      data.volumes.push({
+        id: "vol-" + (data.volumes.length + 1),
+        title: `第${data.volumes.length + 1}卷：待填卷名`,
+        stage: "",
+        status: "筹备中",
+        goal: "",
+        anchorBorrow: "",
+        beats: []
+      });
+      scheduleSave();
+      renderVolumes(root);
+    });
+    root.querySelectorAll("[data-vfield]").forEach(el => {
+      el.addEventListener("input", () => {
+        data.volumes[Number(el.dataset.vidx)][el.dataset.vfield] = el.value;
+        scheduleSave();
+      });
+    });
+    root.querySelectorAll("[data-bfield]").forEach(el => {
+      el.addEventListener("input", () => {
+        data.volumes[Number(el.dataset.vidx)].beats[Number(el.dataset.bidx)][el.dataset.bfield] = el.value;
+        scheduleSave();
+      });
+    });
+    root.querySelectorAll("[data-add-beat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const vIdx = Number(btn.dataset.addBeat);
+        data.volumes[vIdx].beats = data.volumes[vIdx].beats || [];
+        data.volumes[vIdx].beats.push({ id: "b-" + Date.now(), tag: "新阶段", text: "" });
+        scheduleSave();
+        renderVolumes(root);
+      });
+    });
+    root.querySelectorAll("[data-del-beat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const [vIdx, bIdx] = btn.dataset.delBeat.split(":").map(Number);
+        data.volumes[vIdx].beats.splice(bIdx, 1);
+        scheduleSave();
+        renderVolumes(root);
+      });
+    });
+  }
+
+  // 4. Chapters Tab (10-chapter accordion, ZERO data loss, lazy DOM render)
+  function renderChapters(root) {
+    const total = data.chapters.length;
+    const q = uiState.chapQuery.trim().toLowerCase();
+
+    let bodyHtml = "";
+    if (total === 0) {
+      bodyHtml = `<div class="empty-state">暂无章节细纲，请导入存档或点击新增章节。</div>`;
+    } else if (q) {
+      const matched = data.chapters.map((ch, idx) => ({ ch, idx })).filter(({ ch, idx }) => {
+        const hay = `${idx + 1} ${ch.num} ${ch.title} ${ch.summary} ${ch.infoGap} ${ch.hook} ${ch.craftTag}`.toLowerCase();
+        return hay.includes(q);
+      });
+      bodyHtml = `<div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">搜索命中 ${matched.length} / ${total} 章（全部章节均完整保留）</div>`;
+      bodyHtml += matched.map(({ ch, idx }) => renderChapterCard(ch, idx)).join("");
+    } else {
+      const unitCount = Math.ceil(total / 10);
+      for (let u = unitCount - 1; u >= 0; u--) {
+        const start = u * 10;
+        const end = Math.min(start + 10, total);
+        const isOpen = !!uiState.chapOpenUnits[u];
+        const firstTitle = data.chapters[start] ? data.chapters[start].title : "";
+        const lastTitle = data.chapters[end - 1] ? data.chapters[end - 1].title : "";
+        bodyHtml += `
+          <div class="acc-group">
+            <button class="acc-head" data-chap-unit="${u}">
+              <div>
+                <div class="acc-title">第 ${u + 1} 单元 · 第 ${start + 1}–${end} 章</div>
+                <div class="acc-meta">共 ${end - start} 章（${escapeHtml(firstTitle)} → ${escapeHtml(lastTitle)}）</div>
+              </div>
+              <span class="acc-meta">${isOpen ? "收起 ▲" : "展开 ▼"}</span>
+            </button>
+            ${isOpen ? `<div class="acc-body">${data.chapters.slice(start, end).map((ch, offset) => renderChapterCard(ch, start + offset)).join("")}</div>` : ""}
+          </div>
+        `;
+      }
+    }
+
+    root.innerHTML = `
+      <div class="toolbar">
+        <input type="text" class="search-input" id="chapSearch" placeholder="搜章号、章名、剧情或钩子（共保留 ${total} 章）..." value="${escapeHtml(uiState.chapQuery)}">
+        <button class="btn btn-sm" id="btnExpandAllChap">全部展开</button>
+        <button class="btn btn-sm" id="btnCollapseAllChap">全部折叠</button>
+        <button class="btn btn-primary btn-sm" id="btnAddChap">+ 新增章节</button>
+      </div>
+      ${bodyHtml}
+    `;
+
+    document.getElementById("chapSearch").addEventListener("input", e => {
+      uiState.chapQuery = e.target.value;
+      renderChapters(root);
+    });
+    document.getElementById("btnExpandAllChap").addEventListener("click", () => {
+      const unitCount = Math.ceil(data.chapters.length / 10);
+      for (let u = 0; u < unitCount; u++) uiState.chapOpenUnits[u] = true;
+      renderChapters(root);
+    });
+    document.getElementById("btnCollapseAllChap").addEventListener("click", () => {
+      uiState.chapOpenUnits = {};
+      renderChapters(root);
+    });
+    document.getElementById("btnAddChap").addEventListener("click", () => {
+      const nextNum = data.chapters.length + 1;
+      data.chapters.push({
+        id: "ch-" + nextNum,
+        num: `第${nextNum}章`,
+        title: "待填章名",
+        summary: "",
+        infoGap: "",
+        cost: "",
+        hook: "",
+        craftTag: ""
+      });
+      const u = Math.floor((nextNum - 1) / 10);
+      uiState.chapOpenUnits[u] = true;
+      uiState.chapExpandedItems[nextNum - 1] = true;
+      scheduleSave();
+      renderChapters(root);
+    });
+    root.querySelectorAll("[data-chap-unit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const u = Number(btn.dataset.chapUnit);
+        uiState.chapOpenUnits[u] = !uiState.chapOpenUnits[u];
+        renderChapters(root);
+      });
+    });
+    root.querySelectorAll("[data-toggle-ch]").forEach(el => {
+      el.addEventListener("click", () => {
+        const idx = Number(el.dataset.toggleCh);
+        uiState.chapExpandedItems[idx] = !uiState.chapExpandedItems[idx];
+        renderChapters(root);
+      });
+    });
+    root.querySelectorAll("[data-chfield]").forEach(el => {
+      el.addEventListener("input", () => {
+        data.chapters[Number(el.dataset.chidx)][el.dataset.chfield] = el.value;
+        scheduleSave();
+      });
+    });
+  }
+
+  function renderChapterCard(ch, idx) {
+    const isOpen = !!uiState.chapExpandedItems[idx];
+    return `
+      <div class="item-card">
+        <div class="item-head" data-toggle-ch="${idx}">
+          <div style="min-width:0;">
+            <div class="item-head-title">${escapeHtml(ch.num || ("第" + (idx + 1) + "章"))} ${ch.title ? "《" + escapeHtml(ch.title) + "》" : ""} ${ch.craftTag ? `<span class="badge badge-gold" style="margin-left:4px;">${escapeHtml(ch.craftTag)}</span>` : ""}</div>
+            <div class="item-summary-preview">${escapeHtml(ch.summary || "点击展开编辑本章细纲")}</div>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);flex-shrink:0;">${isOpen ? "收起 ▲" : "编辑 ▼"}</span>
+        </div>
+        ${isOpen ? `
+          <div class="item-edit-body">
+            <div class="grid-2">
+              <div class="field"><label>章号</label><input type="text" data-chidx="${idx}" data-chfield="num" value="${escapeHtml(ch.num)}"></div>
+              <div class="field"><label>章节名</label><input type="text" data-chidx="${idx}" data-chfield="title" value="${escapeHtml(ch.title)}"></div>
+            </div>
+            <div class="field"><label>单章核心摘要</label><textarea data-chidx="${idx}" data-chfield="summary">${escapeHtml(ch.summary)}</textarea></div>
+            <div class="field"><label>信息差（角色间 / 读者间）</label><textarea data-chidx="${idx}" data-chfield="infoGap">${escapeHtml(ch.infoGap)}</textarea></div>
+            <div class="field"><label>主角代价与新压力</label><textarea data-chidx="${idx}" data-chfield="cost">${escapeHtml(ch.cost)}</textarea></div>
+            <div class="grid-2">
+              <div class="field"><label>章末悬念钩子</label><input type="text" data-chidx="${idx}" data-chfield="hook" value="${escapeHtml(ch.hook)}"></div>
+              <div class="field"><label>技法亮点标签</label><input type="text" data-chidx="${idx}" data-chfield="craftTag" value="${escapeHtml(ch.craftTag)}"></div>
+            </div>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  // 5. Foreshadows & Craft Checklist Tab
+  function renderForeshadows(root) {
+    const f = uiState.fsFilter;
+    const fsList = data.foreshadows.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+      if (f === "all") return true;
+      return (item.status || "").includes(f);
+    });
+
+    const fsHtml = fsList.length === 0
+      ? `<div class="empty-state">当前筛选下暂无伏笔记录。</div>`
+      : fsList.map(({ item, idx }) => {
+          const st = item.status || "";
+          const badgeClass = st.includes("封印") ? "badge-accent" : st.includes("回收期") || st.includes("待回收") ? "badge-gold" : st.includes("已回收") ? "badge-jade" : "badge-primary";
+          return `
+            <div class="item-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <span class="badge ${badgeClass}">${escapeHtml(st || "未标注")}</span>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <select style="width:auto;padding:4px 8px;font-size:12.5px;" data-fsidx="${idx}" data-fsfield="status">
+                    <option value="🔒 封印期" ${st.includes("封印") ? "selected" : ""}>🔒 封印期</option>
+                    <option value="🌱 铺垫期" ${st.includes("铺垫") ? "selected" : ""}>🌱 铺垫期</option>
+                    <option value="⚡ 回收期" ${(st.includes("回收期") || st.includes("待回收")) ? "selected" : ""}>⚡ 回收期</option>
+                    <option value="✅ 已回收" ${st.includes("已回收") ? "selected" : ""}>✅ 已回收</option>
+                  </select>
+                  <button class="btn btn-danger btn-sm" data-del-fs="${idx}">删除</button>
+                </div>
+              </div>
+              <div class="field"><label>埋下的线索</label><textarea data-fsidx="${idx}" data-fsfield="clue">${escapeHtml(item.clue)}</textarea></div>
+              <div class="grid-2">
+                <div class="field"><label>作者真相（严禁AI瞎编）</label><textarea data-fsidx="${idx}" data-fsfield="authorTruth">${escapeHtml(item.authorTruth)}</textarea></div>
+                <div class="field"><label>截至目前读者已知</label><textarea data-fsidx="${idx}" data-fsfield="readerKnown">${escapeHtml(item.readerKnown)}</textarea></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>埋线章节</label><input type="text" data-fsidx="${idx}" data-fsfield="plantAt" value="${escapeHtml(item.plantAt)}"></div>
+                <div class="field"><label>计划 / 实际回收节点</label><input type="text" data-fsidx="${idx}" data-fsfield="payoffAt" value="${escapeHtml(item.payoffAt)}"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+    const checkHtml = data.craftChecklist.map((c, idx) => `
+      <div class="check-row">
+        <input type="checkbox" data-chkidx="${idx}" ${c.done ? "checked" : ""}>
+        <div style="flex:1;min-width:0;">
+          <input type="text" style="font-weight:600;margin-bottom:6px;" data-chktitle="${idx}" value="${escapeHtml(c.title)}">
+          <textarea style="min-height:56px;" data-chkdesc="${idx}">${escapeHtml(c.desc)}</textarea>
+        </div>
+        <button class="btn btn-danger btn-sm" data-del-chk="${idx}">删</button>
+      </div>
+    `).join("");
+
+    root.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">伏笔总账本 (${data.foreshadows.length})</h2>
+          <button class="btn btn-primary btn-sm" id="btnAddFs">+ 新增伏笔</button>
+        </div>
+        <div class="pills">
+          <button class="pill ${f === "all" ? "active" : ""}" data-fsf="all">全部</button>
+          <button class="pill ${f === "封印" ? "active" : ""}" data-fsf="封印">🔒 封印期</button>
+          <button class="pill ${f === "铺垫" ? "active" : ""}" data-fsf="铺垫">🌱 铺垫期</button>
+          <button class="pill ${f === "回收期" ? "active" : ""}" data-fsf="回收期">⚡ 回收期</button>
+          <button class="pill ${f === "已回收" ? "active" : ""}" data-fsf="已回收">✅ 已回收</button>
+        </div>
+        ${fsHtml}
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">改稿错题本与核心写作纪律 (${data.craftChecklist.length})</h2>
+          <button class="btn btn-primary btn-sm" id="btnAddChk">+ 新增错题卡</button>
+        </div>
+        ${checkHtml || '<div class="empty-state">暂无错题卡</div>'}
+      </div>
+    `;
+
+    root.querySelectorAll("[data-fsf]").forEach(btn => {
+      btn.addEventListener("click", () => { uiState.fsFilter = btn.dataset.fsf; renderForeshadows(root); });
+    });
+    document.getElementById("btnAddFs").addEventListener("click", () => {
+      data.foreshadows.unshift({
+        id: "fs-" + Date.now(),
+        clue: "",
+        authorTruth: "待作者确认",
+        readerKnown: "",
+        plantAt: "",
+        payoffAt: "待作者确认",
+        status: "🔒 封印期"
+      });
+      scheduleSave();
+      renderForeshadows(root);
+    });
+    root.querySelectorAll("[data-fsfield]").forEach(el => {
+      el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+        data.foreshadows[Number(el.dataset.fsidx)][el.dataset.fsfield] = el.value;
+        scheduleSave();
+        if (el.tagName === "SELECT") renderForeshadows(root);
+      });
+    });
+    root.querySelectorAll("[data-del-fs]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.delFs);
+        openConfirm("删除伏笔", "确定删除这条伏笔记录吗？", () => {
+          data.foreshadows.splice(idx, 1);
+          scheduleSave();
+          renderForeshadows(root);
+        });
+      });
+    });
+    document.getElementById("btnAddChk").addEventListener("click", () => {
+      data.craftChecklist.push({
+        id: "err-" + Date.now(),
+        done: false,
+        title: "【改稿错题卡】",
+        desc: "原文 → 作者改法 → 教训"
+      });
+      scheduleSave();
+      renderForeshadows(root);
+    });
+    root.querySelectorAll("[data-chkidx]").forEach(el => {
+      el.addEventListener("change", () => {
+        data.craftChecklist[Number(el.dataset.chkidx)].done = el.checked;
+        scheduleSave();
+      });
+    });
+    root.querySelectorAll("[data-chktitle]").forEach(el => {
+      el.addEventListener("input", () => {
+        data.craftChecklist[Number(el.dataset.chktitle)].title = el.value;
+        scheduleSave();
+      });
+    });
+    root.querySelectorAll("[data-chkdesc]").forEach(el => {
+      el.addEventListener("input", () => {
+        data.craftChecklist[Number(el.dataset.chkdesc)].desc = el.value;
+        scheduleSave();
+      });
+    });
+    root.querySelectorAll("[data-del-chk]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.delChk);
+        data.craftChecklist.splice(idx, 1);
+        scheduleSave();
+        renderForeshadows(root);
+      });
+    });
+  }
+
+  // 6. Current Draft Tab
+  function calcDraftStats(text) {
+    const clean = (text || "").replace(/\s/g, "");
+    const paras = (text || "").split(/\n+/).map(p => p.trim()).filter(Boolean);
+    const avg = paras.length ? (clean.length / paras.length).toFixed(1) : "0.0";
+    return { chars: clean.length, paras: paras.length, avg };
+  }
+
+  function renderDraft(root) {
+    const d = data.currentDraft;
+    const st = calcDraftStats(d.content);
+    root.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">当前编辑章节（单章轻载模式）</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btnToggleProvenance">🔍 溯源透视</button>
+            <button class="btn btn-primary btn-sm" id="btnCopyDraftJson">复制本章JSON</button>
+            <button class="btn btn-sm" id="btnCopyDraft">复制正文</button>
+            <button class="btn btn-danger btn-sm" id="btnClearDraft">清空开新章</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>当前章号</label><input type="text" data-dfield="num" value="${escapeHtml(d.num)}"></div>
+          <div class="field"><label>章节标题</label><input type="text" data-dfield="title" value="${escapeHtml(d.title)}"></div>
+        </div>
+        <div class="field"><label>状态</label><input type="text" data-dfield="status" value="${escapeHtml(d.status)}"></div>
+        <div class="field"><label>章前三折微节拍与伏笔禁忌备忘</label><textarea data-dfield="notes">${escapeHtml(d.notes)}</textarea></div>
+        <div class="stats-bar" id="draftStats">
+          <span class="stat-chip">正文字数：<strong>${st.chars}</strong> 字（本书章均 ~2174 字）</span>
+          <span class="stat-chip">段落数：<strong>${st.paras}</strong> 段</span>
+          <span class="stat-chip">平均段长：<strong>${st.avg}</strong> 字（原书指纹 26.7 字）</span>
+        </div>
+        <div class="field" id="draftEditorWrap">
+          <label>正文编辑区（改完点上方【复制本章JSON】直接贴给 AI 做逐行 Diff，或点【🔍 溯源透视】逐段查血统/钉死好句/勾选返工）</label>
+          <textarea class="draft-textarea" id="draftContent" placeholder="在此撰写或修改当前章节正文...">${escapeHtml(d.content)}</textarea>
+        </div>
+        <div id="provenanceLensWrap" class="hidden"></div>
+      </div>
+    `;
+
+    root.querySelectorAll("[data-dfield]").forEach(el => {
+      el.addEventListener("input", () => {
+        data.currentDraft[el.dataset.dfield] = el.value;
+        scheduleSave();
+      });
+    });
+
+    const contentEl = document.getElementById("draftContent");
+    contentEl.addEventListener("input", () => {
+      data.currentDraft.content = contentEl.value;
+      const s = calcDraftStats(contentEl.value);
+      document.getElementById("draftStats").innerHTML = `
+        <span class="stat-chip">正文字数：<strong>${s.chars}</strong> 字（本书章均 ~2174 字）</span>
+        <span class="stat-chip">段落数：<strong>${s.paras}</strong> 段</span>
+        <span class="stat-chip">平均段长：<strong>${s.avg}</strong> 字（原书指纹 26.7 字）</span>
+      `;
+      scheduleSave();
+    });
+
+    // ==================== v3.3 溯源透视镜交互逻辑 ====================
+    let provOpen = false;
+    let provFilter = "all";
+    const reworkMap = {}; // pid -> optional note
+
+    function ensurePinnedSpans() {
+      if (!data.currentDraft.pinnedSpans || typeof data.currentDraft.pinnedSpans !== "object") {
+        data.currentDraft.pinnedSpans = { hardPinned: [], softPinned: [] };
+      }
+      if (!Array.isArray(data.currentDraft.pinnedSpans.hardPinned)) {
+        data.currentDraft.pinnedSpans.hardPinned = [];
+      }
+      return data.currentDraft.pinnedSpans.hardPinned;
+    }
+
+    function buildLiveProvenanceList() {
+      const paras = (data.currentDraft.content || "").split(/\n+/).map(p => p.trim()).filter(Boolean);
+      const stored = Array.isArray(data.currentDraft.provenance) ? data.currentDraft.provenance : [];
+      const byText = new Map();
+      stored.forEach(item => { if (item && item.text) byText.set(item.text.trim(), item); });
+      const riskRe = /(心中暗忖|心里明白|暗自思量|心中一凛|心中一动|莫名|不禁|仿佛|似乎|顿觉|然而|却不料|殊不知|正因如此|如此一来|总而言之|可见|原来如此|难怪)/;
+      return paras.map((p, idx) => {
+        const pid = "P" + String(idx + 1).padStart(3, "0");
+        const matched = (stored[idx] && stored[idx].text && stored[idx].text.trim() === p) ? stored[idx] : byText.get(p);
+        if (matched) return Object.assign({}, matched, { pid, text: p, length: p.length });
+        const reasons = [];
+        if (p.length > 48) reasons.push(`段长超48字(${p.length}字)`);
+        const mr = p.match(riskRe);
+        if (mr) reasons.push(`含心理/转折词:${mr[0]}`);
+        if (reasons.length) {
+          return { pid, text: p, length: p.length, type: "ai_risk", label: "🟡高危自创", fragId: "", refChapter: "", refText: "", factRefs: [], riskReasons: reasons };
+        }
+        return { pid, text: p, length: p.length, type: "ai_original", label: "⚪AI原创", fragId: "", refChapter: "", refText: "", factRefs: [], riskReasons: [] };
+      });
+    }
+
+    function renderProvenanceLens() {
+      const wrap = document.getElementById("provenanceLensWrap");
+      const list = buildLiveProvenanceList();
+      const hardPinned = ensurePinnedSpans();
+      const counts = { all: list.length, vault_ref: 0, fact_grounded: 0, ai_original: 0, ai_risk: 0, pinned: 0, rework: 0 };
+      list.forEach(it => {
+        counts[it.type] = (counts[it.type] || 0) + 1;
+        if (hardPinned.includes(it.text)) counts.pinned++;
+        if (Object.prototype.hasOwnProperty.call(reworkMap, it.pid)) counts.rework++;
+      });
+
+      const filtered = list.filter(it => {
+        if (provFilter === "all") return true;
+        if (provFilter === "pinned") return hardPinned.includes(it.text);
+        if (provFilter === "rework") return Object.prototype.hasOwnProperty.call(reworkMap, it.pid);
+        return it.type === provFilter;
+      });
+
+      const filterDefs = [
+        ["all", `全部 (${counts.all})`],
+        ["vault_ref", `🟢原著对标 (${counts.vault_ref})`],
+        ["fact_grounded", `🔵设定有据 (${counts.fact_grounded})`],
+        ["ai_original", `⚪AI原创 (${counts.ai_original})`],
+        ["ai_risk", `🟡高危自创 (${counts.ai_risk})`],
+        ["pinned", `🔒已钉死 (${counts.pinned})`],
+        ["rework", `🎯待返工 (${counts.rework})`]
+      ];
+
+      wrap.innerHTML = `
+        <div class="prov-toolbar">
+          <div class="prov-filters">
+            ${filterDefs.map(([k, lbl]) => `<button class="prov-filter-btn ${provFilter === k ? "active" : ""}" data-pfilter="${k}">${lbl}</button>`).join("")}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btnCopyReworkCmd" ${counts.rework === 0 ? "disabled" : ""}>📋 复制局部Patch返工口令 (${counts.rework})</button>
+            <button class="btn btn-sm" id="btnClearRework" ${counts.rework === 0 ? "disabled" : ""}>清空勾选</button>
+          </div>
+        </div>
+        <div class="prov-list">
+          ${filtered.map(it => {
+            const isPinned = hardPinned.includes(it.text);
+            const isRework = Object.prototype.hasOwnProperty.call(reworkMap, it.pid);
+            const hasRef = (it.type === "vault_ref" || it.type === "fact_grounded" || it.type === "ai_risk") && (it.refText || (it.riskReasons && it.riskReasons.length));
+            const badgeText = it.type === "vault_ref" && it.fragId ? `${it.label} · ${it.fragId}` : it.label;
+            let drawerHtml = "";
+            if (hasRef) {
+              const titleLine = it.type === "vault_ref"
+                ? `📖 原著真迹对标 · ${escapeHtml(it.refChapter || it.fragId)} (吻合度 ${it.matchScore || ""})`
+                : it.type === "fact_grounded"
+                ? `📌 设定/前文出处 · ${escapeHtml(it.refChapter || (it.factRefs || []).join(" / "))}`
+                : `⚠️ 高危自创预警 · ${escapeHtml((it.riskReasons || []).join("；"))}`;
+              const bodyLine = it.refText ? escapeHtml(it.refText) : "（无原著片段对标，建议重点审视是否偏长或带心理总结腔）";
+              drawerHtml = `<div class="prov-ref-drawer" id="drawer-${it.pid}"><div class="prov-ref-title">${titleLine}</div><div class="prov-ref-body">${bodyLine}</div></div>`;
+            }
+            return `
+              <div class="prov-row ${isPinned ? "is-pinned" : ""} ${isRework ? "is-rework" : ""}" data-ptype="${it.type}" data-pid="${it.pid}">
+                <div class="prov-row-head">
+                  <div class="prov-meta">
+                    <span class="prov-pid">${it.pid}</span>
+                    <span class="prov-badge ${it.type}" data-toggle-ref="${it.pid}" title="${hasRef ? "点击展开/收起原著真迹或出处对比" : "AI正常原创推进句"}">${escapeHtml(badgeText)}${hasRef ? " ▾" : ""}</span>
+                    <span class="prov-len">${it.length}字</span>
+                  </div>
+                  <div class="prov-actions">
+                    <button class="prov-act-btn ${isPinned ? "active-pin" : ""}" data-pin-pid="${it.pid}">${isPinned ? "🔒已钉死" : "🔒钉死好句"}</button>
+                    <button class="prov-act-btn ${isRework ? "active-rework" : ""}" data-rework-pid="${it.pid}">${isRework ? "🎯已勾选返工" : "🎯勾选返工"}</button>
+                  </div>
+                </div>
+                <div class="prov-text">${escapeHtml(it.text)}</div>
+                ${drawerHtml}
+                ${isRework ? `<input class="prov-note-input" data-rework-note="${it.pid}" placeholder="可选：写一句对 ${it.pid} 的返工要求（如：太AI，改短成白描动作）" value="${escapeHtml(reworkMap[it.pid] || "")}">` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      wrap.querySelectorAll("[data-pfilter]").forEach(btn => {
+        btn.addEventListener("click", () => { provFilter = btn.dataset.pfilter; renderProvenanceLens(); });
+      });
+      wrap.querySelectorAll("[data-toggle-ref]").forEach(badge => {
+        const pid = badge.dataset.toggleRef;
+        const drawer = document.getElementById("drawer-" + pid);
+        if (!drawer) return;
+        badge.addEventListener("click", () => drawer.classList.toggle("open"));
+        badge.addEventListener("mouseenter", () => { if (window.innerWidth > 900) drawer.classList.add("open"); });
+      });
+      wrap.querySelectorAll("[data-pin-pid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const it = list.find(x => x.pid === btn.dataset.pinPid);
+          if (!it) return;
+          const hp = ensurePinnedSpans();
+          const i = hp.indexOf(it.text);
+          if (i >= 0) hp.splice(i, 1); else hp.push(it.text);
+          scheduleSave();
+          renderProvenanceLens();
+        });
+      });
+      wrap.querySelectorAll("[data-rework-pid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const pid = btn.dataset.reworkPid;
+          if (Object.prototype.hasOwnProperty.call(reworkMap, pid)) delete reworkMap[pid];
+          else reworkMap[pid] = "";
+          renderProvenanceLens();
+        });
+      });
+      wrap.querySelectorAll("[data-rework-note]").forEach(inp => {
+        inp.addEventListener("input", () => { reworkMap[inp.dataset.reworkNote] = inp.value; });
+      });
+      const btnCopyCmd = document.getElementById("btnCopyReworkCmd");
+      if (btnCopyCmd) {
+        btnCopyCmd.addEventListener("click", () => {
+          const sel = list.filter(it => Object.prototype.hasOwnProperty.call(reworkMap, it.pid));
+          if (!sel.length) return;
+          const lines = sel.map(it => {
+            const note = (reworkMap[it.pid] || "").trim();
+            return `- ${it.pid}（${it.label}）：「${it.text}」${note ? " → 修改要求：" + note : " → 修改要求：按第一卷原文笔法重写去AI味"}`;
+          });
+          const cmd = `请对${data.currentDraft.num || "本章"}《${data.currentDraft.title || ""}》以下勾选段落执行局部 patch（严禁改动未勾选段落及 hardPinned 锁定句）：\n` + lines.join("\n");
+          copyTextToClipboard(cmd, `已复制 ${sel.length} 处局部 Patch 返工口令，可直接发给 AI`);
+        });
+      }
+      const btnClearRw = document.getElementById("btnClearRework");
+      if (btnClearRw) {
+        btnClearRw.addEventListener("click", () => {
+          Object.keys(reworkMap).forEach(k => delete reworkMap[k]);
+          renderProvenanceLens();
+        });
+      }
+    }
+
+    const btnToggleProv = document.getElementById("btnToggleProvenance");
+    btnToggleProv.addEventListener("click", () => {
+      provOpen = !provOpen;
+      btnToggleProv.classList.toggle("btn-lens-active", provOpen);
+      btnToggleProv.textContent = provOpen ? "✏️ 返回纯净编辑" : "🔍 溯源透视";
+      document.getElementById("draftEditorWrap").classList.toggle("hidden", provOpen);
+      document.getElementById("provenanceLensWrap").classList.toggle("hidden", !provOpen);
+      if (provOpen) renderProvenanceLens();
+    });
+
+    document.getElementById("btnCopyDraftJson").addEventListener("click", () => {
+      const payload = JSON.stringify({ currentDraft: data.currentDraft }, null, 2);
+      copyTextToClipboard(payload, "已复制当前章节 JSON，可直接粘贴发给 AI");
+    });
+    document.getElementById("btnCopyDraft").addEventListener("click", () => {
+      const text = `${d.num} ${d.title}\n\n${d.content}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已复制当前章节正文")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    document.getElementById("btnClearDraft").addEventListener("click", () => {
+      openConfirm("清空当前正文", "清空前请确认已导出或备份定稿。清空后将保留章号并清空正文区。", () => {
+        data.currentDraft.content = "";
+        data.currentDraft.status = "待动笔";
+        scheduleSave();
+        renderDraft(root);
+        showToast("已清空当前正文");
+      });
+    });
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast("已复制当前章节正文"); } catch (e) { showToast("复制失败，请手动全选复制"); }
+    document.body.removeChild(ta);
+  }
+
+  // 7. ChronicleBook Tab (Customized Xianxia labels + 10-chapter folded Leaf Forest + NPC sync)
+  function renderChronicle(root) {
+    const bb = data.chronicleBook;
+    const ps = bb.protagonistState;
+    const totalLeaves = bb.leaves.length;
+    const q = uiState.leafQuery.trim().toLowerCase();
+
+    let leavesHtml = "";
+    if (totalLeaves === 0) {
+      leavesHtml = `<div class="empty-state">暂无纪事簿叶节点，请导入存档或开写新章。</div>`;
+    } else if (q) {
+      const matched = bb.leaves.map((lv, idx) => ({ lv, idx })).filter(({ lv, idx }) => {
+        const hay = `${idx + 1} ${lv.chapter} ${lv.time} ${lv.facts} ${lv.relationDelta} ${lv.openHooks}`.toLowerCase();
+        return hay.includes(q);
+      });
+      leavesHtml = `<div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">命中 ${matched.length} / ${totalLeaves} 条叶节点（全卷完整保留）</div>`;
+      leavesHtml += matched.map(({ lv, idx }) => renderLeafCard(lv, idx)).join("");
+    } else {
+      const unitCount = Math.ceil(totalLeaves / 10);
+      for (let u = unitCount - 1; u >= 0; u--) {
+        const start = u * 10;
+        const end = Math.min(start + 10, totalLeaves);
+        const isOpen = !!uiState.leafOpenUnits[u];
+        leavesHtml += `
+          <div class="acc-group">
+            <button class="acc-head" data-leaf-unit="${u}">
+              <div>
+                <div class="acc-title">第 ${u + 1} 单元叶节点 · 第 ${start + 1}–${end} 章</div>
+                <div class="acc-meta">共 ${end - start} 条硬事实记录（折叠不删减）</div>
+              </div>
+              <span class="acc-meta">${isOpen ? "收起 ▲" : "展开 ▼"}</span>
+            </button>
+            ${isOpen ? `<div class="acc-body">${bb.leaves.slice(start, end).map((lv, off) => renderLeafCard(lv, start + off)).join("")}</div>` : ""}
+          </div>
+        `;
+      }
+    }
+
+    const nq = uiState.npcQuery.trim().toLowerCase();
+    const npcList = bb.npcProfiles.map((n, idx) => ({ n, idx })).filter(({ n }) => {
+      if (!nq) return true;
+      return `${n.name} ${n.outer} ${n.inner} ${n.status} ${n.knowledge}`.toLowerCase().includes(nq);
+    });
+
+    const npcHtml = npcList.length === 0
+      ? `<div class="empty-state">暂无匹配的 NPC 视野包</div>`
+      : npcList.map(({ n, idx }) => {
+          const isOpen = !!uiState.npcExpanded[n.id || idx];
+          const k = escapeHtml(n.id || String(idx));
+          return `
+            <div class="item-card">
+              <div class="item-head" data-toggle-npc="${k}">
+                <div style="min-width:0;">
+                  <div class="item-head-title">${escapeHtml(n.name)} <span class="badge badge-primary" style="margin-left:4px;">${escapeHtml((n.outer || "").slice(0, 18))}</span></div>
+                  <div class="item-summary-preview">${escapeHtml(n.status || "")}</div>
+                </div>
+                <span style="font-size:12px;color:var(--text-muted);flex-shrink:0;">${isOpen ? "收起 ▲" : "展开 ▼"}</span>
+              </div>
+              ${isOpen ? `
+                <div class="item-edit-body">
+                  <div class="grid-2">
+                    <div class="field"><label>表面好感 / 态度</label><input type="text" data-nidx="${idx}" data-nfield="outer" value="${escapeHtml(n.outer)}"></div>
+                    <div class="field"><label>潜在好感 / 真实分量</label><input type="text" data-nidx="${idx}" data-nfield="inner" value="${escapeHtml(n.inner)}"></div>
+                  </div>
+                  <div class="field"><label>当前状态与所在位置</label><input type="text" data-nidx="${idx}" data-nfield="status" value="${escapeHtml(n.status)}"></div>
+                  <div class="field"><label>独立视野包（严禁全知串线）</label><textarea style="min-height:100px;" data-nidx="${idx}" data-nfield="knowledge">${escapeHtml(n.knowledge)}</textarea></div>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+
+    root.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">主角实时状态卡${data.meta.protagonistName ? " · " + escapeHtml(data.meta.protagonistName) : "（未定名）"}</h2>
+          <span class="badge badge-accent">续写锚点</span>
+        </div>
+        <div class="field"><label>当前章节与地点锚点</label><input type="text" data-bbfield="currentAnchor" value="${escapeHtml(bb.currentAnchor)}"></div>
+        <div class="grid-2">
+          <div class="field"><label>当前行迹与伪装身份</label><textarea data-psfield="locationAndPersona">${escapeHtml(ps.locationAndPersona ?? ps.timeAxis ?? "")}</textarea></div>
+          <div class="field"><label>修为与术法（境界 / 道蕴 / 功法瓶颈）</label><textarea data-psfield="realmAndArts">${escapeHtml(ps.realmAndArts ?? ps.academic ?? "")}</textarea></div>
+        </div>
+        <div class="field"><label>伤势暗疾与暴露风险（外部硬压力）</label><textarea data-psfield="injuriesAndRisks">${escapeHtml(ps.injuriesAndRisks ?? ps.pressure ?? "")}</textarea></div>
+        <div class="grid-2">
+          <div class="field"><label>营生与资财（银钱 / 筹码 / 外财）</label><textarea data-psfield="livelihoodAndAssets">${escapeHtml(ps.livelihoodAndAssets ?? ps.sideHustle ?? "")}</textarea></div>
+          <div class="field"><label>纳戒与随身法器（印信 / 秘籍 / 底牌）</label><textarea data-psfield="items">${escapeHtml(ps.items ?? "")}</textarea></div>
+        </div>
+        <div class="field"><label>破局目标与未结因果旧债</label><textarea data-psfield="activeDebtsAndGoals">${escapeHtml(ps.activeDebtsAndGoals ?? ps.pending ?? "")}</textarea></div>
+      </div>
+
+      <div class="acc-group">
+        <button class="acc-head" id="btnToggleVolSum">
+          <span class="acc-title">全卷总摘要 & 10 章单元摘要森林</span>
+          <span class="acc-meta">${uiState.unitSummaryOpen ? "收起 ▲" : "展开 ▼"}</span>
+        </button>
+        ${uiState.unitSummaryOpen ? `
+          <div class="acc-body">
+            <div class="field"><label>全卷摘要</label><textarea style="min-height:120px;" data-bbfield="volumeSummary">${escapeHtml(bb.volumeSummary)}</textarea></div>
+            <div class="field"><label>10 章单元摘要合集</label><textarea style="min-height:220px;" data-bbfield="unitSummary">${escapeHtml(bb.unitSummary)}</textarea></div>
+          </div>
+        ` : ""}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">逐章叶节点摘要森林 (${totalLeaves} 章完整保留)</h2>
+          <button class="btn btn-primary btn-sm" id="btnAddLeaf">+ 新增叶节点</button>
+        </div>
+        <div class="toolbar">
+          <input type="text" class="search-input" id="leafSearch" placeholder="搜索硬事实、时间、道具或未解钩子..." value="${escapeHtml(uiState.leafQuery)}">
+          <button class="btn btn-sm" id="btnExpandAllLeaf">全部展开</button>
+          <button class="btn btn-sm" id="btnCollapseAllLeaf">全部折叠</button>
+        </div>
+        ${leavesHtml}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">NPC 双轨好感与独立视野包 (${bb.npcProfiles.length})</h2>
+        </div>
+        <div class="toolbar">
+          <input type="text" class="search-input" id="npcSearch" placeholder="搜索 NPC 姓名或视野内容..." value="${escapeHtml(uiState.npcQuery)}">
+        </div>
+        ${npcHtml}
+      </div>
+    `;
+
+    root.querySelectorAll("[data-bbfield]").forEach(el => {
+      el.addEventListener("input", () => { data.chronicleBook[el.dataset.bbfield] = el.value; scheduleSave(); });
+    });
+    root.querySelectorAll("[data-psfield]").forEach(el => {
+      el.addEventListener("input", () => { data.chronicleBook.protagonistState[el.dataset.psfield] = el.value; scheduleSave(); });
+    });
+    document.getElementById("btnToggleVolSum").addEventListener("click", () => {
+      uiState.unitSummaryOpen = !uiState.unitSummaryOpen;
+      renderChronicle(root);
+    });
+    document.getElementById("leafSearch").addEventListener("input", e => {
+      uiState.leafQuery = e.target.value;
+      renderChronicle(root);
+    });
+    document.getElementById("btnExpandAllLeaf").addEventListener("click", () => {
+      const uc = Math.ceil(data.chronicleBook.leaves.length / 10);
+      for (let u = 0; u < uc; u++) uiState.leafOpenUnits[u] = true;
+      renderChronicle(root);
+    });
+    document.getElementById("btnCollapseAllLeaf").addEventListener("click", () => {
+      uiState.leafOpenUnits = {};
+      renderChronicle(root);
+    });
+    document.getElementById("btnAddLeaf").addEventListener("click", () => {
+      const n = data.chronicleBook.leaves.length + 1;
+      data.chronicleBook.leaves.push({
+        id: "leaf-" + n,
+        chapter: `第 ${n} 章《待填》`,
+        time: "",
+        facts: "",
+        relationDelta: "",
+        openHooks: ""
+      });
+      uiState.leafOpenUnits[Math.floor((n - 1) / 10)] = true;
+      uiState.leafExpandedItems[n - 1] = true;
+      scheduleSave();
+      renderChronicle(root);
+    });
+    root.querySelectorAll("[data-leaf-unit]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const u = Number(btn.dataset.leafUnit);
+        uiState.leafOpenUnits[u] = !uiState.leafOpenUnits[u];
+        renderChronicle(root);
+      });
+    });
+    root.querySelectorAll("[data-toggle-leaf]").forEach(el => {
+      el.addEventListener("click", () => {
+        const idx = Number(el.dataset.toggleLeaf);
+        uiState.leafExpandedItems[idx] = !uiState.leafExpandedItems[idx];
+        renderChronicle(root);
+      });
+    });
+    root.querySelectorAll("[data-lfield]").forEach(el => {
+      el.addEventListener("input", () => {
+        data.chronicleBook.leaves[Number(el.dataset.lidx)][el.dataset.lfield] = el.value;
+        scheduleSave();
+      });
+    });
+    document.getElementById("npcSearch").addEventListener("input", e => {
+      uiState.npcQuery = e.target.value;
+      renderChronicle(root);
+    });
+    root.querySelectorAll("[data-toggle-npc]").forEach(el => {
+      el.addEventListener("click", () => {
+        const k = el.dataset.toggleNpc;
+        uiState.npcExpanded[k] = !uiState.npcExpanded[k];
+        renderChronicle(root);
+      });
+    });
+    root.querySelectorAll("[data-nfield]").forEach(el => {
+      el.addEventListener("input", () => {
+        const idx = Number(el.dataset.nidx);
+        const f = el.dataset.nfield;
+        data.chronicleBook.npcProfiles[idx][f] = el.value;
+        if (f === "knowledge") {
+          const ch = data.characters.find(c => c.name === data.chronicleBook.npcProfiles[idx].name);
+          if (ch) ch.arc = el.value;
+        }
+        scheduleSave();
+      });
+    });
+  }
+
+  function renderLeafCard(lv, idx) {
+    const isOpen = !!uiState.leafExpandedItems[idx];
+    return `
+      <div class="item-card">
+        <div class="item-head" data-toggle-leaf="${idx}">
+          <div style="min-width:0;">
+            <div class="item-head-title">${escapeHtml(lv.chapter || ("第 " + (idx + 1) + " 章"))}</div>
+            <div class="item-summary-preview">${escapeHtml(lv.facts || "点击展开查看硬事实")}</div>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);flex-shrink:0;">${isOpen ? "收起 ▲" : "展开 ▼"}</span>
+        </div>
+        ${isOpen ? `
+          <div class="item-edit-body">
+            <div class="grid-2">
+              <div class="field"><label>章节锚点</label><input type="text" data-lidx="${idx}" data-lfield="chapter" value="${escapeHtml(lv.chapter)}"></div>
+              <div class="field"><label>时间坐标</label><input type="text" data-lidx="${idx}" data-lfield="time" value="${escapeHtml(lv.time)}"></div>
+            </div>
+            <div class="field"><label>核心硬事实（不可逆事件 / 物品 / 状态）</label><textarea style="min-height:95px;" data-lidx="${idx}" data-lfield="facts">${escapeHtml(lv.facts)}</textarea></div>
+            <div class="field"><label>关系变化</label><textarea data-lidx="${idx}" data-lfield="relationDelta">${escapeHtml(lv.relationDelta)}</textarea></div>
+            <div class="field"><label>未解钩子</label><textarea data-lidx="${idx}" data-lfield="openHooks">${escapeHtml(lv.openHooks)}</textarea></div>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  // Global Event Listeners
+  document.getElementById("tabbar").addEventListener("click", e => {
+    const btn = e.target.closest("[data-tab]");
+    if (!btn) return;
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function triggerImport() {
+    document.getElementById("fileInput").click();
+  }
+  document.getElementById("btnImport").addEventListener("click", triggerImport);
+  document.getElementById("btnBannerImport").addEventListener("click", triggerImport);
+
+  document.getElementById("fileInput").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        data = normalizeData(parsed);
+        initDefaultOpenUnits();
+        safeSetStorage(STORAGE_KEY, JSON.stringify(data));
+        updateHeader("导入成功");
+        render();
+        showToast(`已导入：${data.chapters.length} 章 · ${data.characters.length} 角色 · ${data.chronicleBook.leaves.length} 叶节点`);
+      } catch (err) {
+        showToast("JSON 解析失败，请确认文件格式正确");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  document.getElementById("btnExport").addEventListener("click", () => {
+    const jsonStr = JSON.stringify(data, null, 2);
+    const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const d = new Date();
+    const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+    const safeTitle = (data.meta.title || "新书工作台").replace(/[《》\s/\\:*?"<>|]/g, "");
+    a.href = url;
+    a.download = `${safeTitle}_工作台存档_${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("已导出最新 .json 存档");
+  });
+
+  function copyTextToClipboard(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(successMsg || "已复制到剪贴板");
+      }).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(ok ? (successMsg || "已复制到剪贴板") : "复制失败，请手动长按复制");
+    } catch (e) {
+      showToast("复制失败，请手动长按复制");
+    }
+  }
+
+  function cleanPastedJson(raw) {
+    let s = String(raw || "").trim();
+    if (s.startsWith("```")) {
+      s = s.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+    }
+    return s;
+  }
+
+  function upsertArrayByKey(targetArr, incomingArr, keyFn) {
+    if (!Array.isArray(incomingArr)) return targetArr;
+    const result = Array.isArray(targetArr) ? targetArr.slice() : [];
+    incomingArr.forEach(item => {
+      if (!item || typeof item !== "object") return;
+      const k = keyFn(item);
+      const idx = k ? result.findIndex(x => x && keyFn(x) === k) : -1;
+      if (idx >= 0) {
+        result[idx] = Object.assign({}, result[idx], item);
+      } else {
+        result.push(item);
+      }
+    });
+    return result;
+  }
+
+  function mergePatchIntoData(patch) {
+    if (!patch || typeof patch !== "object") throw new Error("invalid");
+    const stats = [];
+    if (patch.meta && typeof patch.meta === "object") {
+      data.meta = Object.assign({}, data.meta, patch.meta);
+      stats.push("核心设定");
+    }
+    if (patch.currentDraft && typeof patch.currentDraft === "object") {
+      data.currentDraft = Object.assign({}, data.currentDraft, patch.currentDraft);
+      stats.push("当前章节正文");
+    }
+    if (Array.isArray(patch.chapters) && patch.chapters.length) {
+      data.chapters = upsertArrayByKey(data.chapters, patch.chapters, x => x.id || x.num);
+      stats.push(`细纲+${patch.chapters.length}`);
+    }
+    if (Array.isArray(patch.characters) && patch.characters.length) {
+      data.characters = upsertArrayByKey(data.characters, patch.characters, x => x.id || x.name);
+      stats.push(`人物+${patch.characters.length}`);
+    }
+    if (Array.isArray(patch.foreshadows) && patch.foreshadows.length) {
+      data.foreshadows = upsertArrayByKey(data.foreshadows, patch.foreshadows, x => x.id || x.clue);
+      stats.push(`伏笔+${patch.foreshadows.length}`);
+    }
+    if (Array.isArray(patch.craftChecklist) && patch.craftChecklist.length) {
+      data.craftChecklist = upsertArrayByKey(data.craftChecklist, patch.craftChecklist, x => x.id || x.title);
+      stats.push(`错题卡+${patch.craftChecklist.length}`);
+    }
+    if (Array.isArray(patch.volumes) && patch.volumes.length) {
+      data.volumes = upsertArrayByKey(data.volumes, patch.volumes, x => x.id || x.title);
+      stats.push(`卷纲+${patch.volumes.length}`);
+    }
+    const incomingBook = patch.chronicleBook || patch.chronicleBook;
+    if (incomingBook && typeof incomingBook === "object") {
+      const bb = incomingBook;
+      if (bb.protagonistState && typeof bb.protagonistState === "object") {
+        data.chronicleBook.protagonistState = Object.assign({}, data.chronicleBook.protagonistState, bb.protagonistState);
+        stats.push("主角状态卡");
+      }
+      if (Array.isArray(bb.leaves) && bb.leaves.length) {
+        data.chronicleBook.leaves = upsertArrayByKey(data.chronicleBook.leaves, bb.leaves, x => x.chapter || x.id);
+        stats.push(`纪事簿叶+${bb.leaves.length}`);
+      }
+      if (Array.isArray(bb.npcProfiles) && bb.npcProfiles.length) {
+        data.chronicleBook.npcProfiles = upsertArrayByKey(data.chronicleBook.npcProfiles, bb.npcProfiles, x => x.name || x.id);
+        stats.push(`NPC视野+${bb.npcProfiles.length}`);
+      }
+      if (Array.isArray(bb.unitSummaries) && bb.unitSummaries.length) {
+        data.chronicleBook.unitSummaries = upsertArrayByKey(data.chronicleBook.unitSummaries, bb.unitSummaries, x => x.range || x.id);
+        stats.push(`单元摘要+${bb.unitSummaries.length}`);
+      }
+    }
+    if (typeof patch.accessPin === "string" && patch.accessPin.trim()) {
+      data.accessPin = patch.accessPin.trim();
+    }
+    data = normalizeData(data);
+    return stats;
+  }
+
+  const syncOverlay = document.getElementById("syncOverlay");
+  const pasteJsonInput = document.getElementById("pasteJsonInput");
+
+  document.getElementById("btnSync").addEventListener("click", () => {
+    pasteJsonInput.value = "";
+    syncOverlay.classList.remove("hidden");
+  });
+  document.getElementById("btnCloseSync").addEventListener("click", () => {
+    syncOverlay.classList.add("hidden");
+  });
+  syncOverlay.addEventListener("click", e => {
+    if (e.target === syncOverlay) syncOverlay.classList.add("hidden");
+  });
+
+  document.getElementById("btnCopyCurrentJson").addEventListener("click", () => {
+    const payload = JSON.stringify({ currentDraft: data.currentDraft }, null, 2);
+    copyTextToClipboard(payload, "已复制当前章节 JSON，可直接粘贴发给 AI");
+  });
+
+  document.getElementById("btnCopyFullJson").addEventListener("click", () => {
+    const payload = JSON.stringify(data, null, 2);
+    copyTextToClipboard(payload, `已复制全量存档 JSON（${data.chapters.length}章）`);
+  });
+
+  document.getElementById("btnReadClipboard").addEventListener("click", async () => {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) {
+          pasteJsonInput.value = txt;
+          showToast("已读取剪贴板内容");
+        } else {
+          showToast("剪贴板为空");
+        }
+      } catch (e) {
+        showToast("浏览器限制自动读取，请直接长按下方输入框粘贴");
+        pasteJsonInput.focus();
+      }
+    } else {
+      showToast("请直接长按下方输入框粘贴");
+      pasteJsonInput.focus();
+    }
+  });
+
+  document.getElementById("btnPasteMerge").addEventListener("click", () => {
+    const cleaned = cleanPastedJson(pasteJsonInput.value);
+    if (!cleaned) { showToast("请先粘贴 JSON 内容"); return; }
+    try {
+      const parsed = JSON.parse(cleaned);
+      const stats = mergePatchIntoData(parsed);
+      initDefaultOpenUnits();
+      safeSetStorage(STORAGE_KEY, JSON.stringify(data));
+      updateHeader("增量同步成功");
+      syncOverlay.classList.add("hidden");
+      render();
+      showToast(stats.length ? `已合并更新：${stats.join(" · ")}` : "已合并更新");
+    } catch (err) {
+      showToast("JSON 格式有误，请确认完整复制了全部内容");
+    }
+  });
+
+  document.getElementById("btnPasteOverwrite").addEventListener("click", () => {
+    const cleaned = cleanPastedJson(pasteJsonInput.value);
+    if (!cleaned) { showToast("请先粘贴完整存档 JSON"); return; }
+    try {
+      const parsed = JSON.parse(cleaned);
+      data = normalizeData(parsed);
+      initDefaultOpenUnits();
+      safeSetStorage(STORAGE_KEY, JSON.stringify(data));
+      updateHeader("全量导入成功");
+      syncOverlay.classList.add("hidden");
+      render();
+      showToast(`已全量导入：${data.chapters.length} 章 · ${data.characters.length} 角色 · ${data.chronicleBook.leaves.length} 叶节点`);
+    } catch (err) {
+      showToast("JSON 解析失败，请确认粘贴的是完整存档");
+    }
+  });
+
+  // ===== GitHub Private Cloud Sync =====
+  const DRIVE_KEY = "baishi_newbook_workbench_drive_v1";
+  let driveCfg = {
+    scriptUrl: "",
+    secret: "112233",
+    autoSave: true,
+    lastSync: "",
+    remoteUpdatedAt: ""
+  };
+  let driveAutoTimer = null;
+  let driveSyncInFlight = false;
+  let driveSyncPending = false;
+  let driveConflictBlocked = false;
+  let driveConflictModalShown = false;
+
+  const GAS_TEMPLATE = [
+    "const FOLDER_ID = '1cVtqGBGwI5U62GNvd7_3USbCZdYmn_hk';",
+    "const FILE_NAME = '新书工作台存档_百世修长生对标_v3.3.2.json';",
+    "const SECRET_KEY = '112233';",
+    "",
+    "function jsonOut(obj) {",
+    "  return ContentService.createTextOutput(JSON.stringify(obj))",
+    "    .setMimeType(ContentService.MimeType.JSON);",
+    "}",
+    "",
+    "function doGet(e) {",
+    "  try {",
+    "    if (!e || !e.parameter || e.parameter.key !== SECRET_KEY) {",
+    "      return jsonOut({ ok: false, error: 'unauthorized' });",
+    "    }",
+    "    const folder = DriveApp.getFolderById(FOLDER_ID);",
+    "    const files = folder.getFilesByName(FILE_NAME);",
+    "    if (!files.hasNext()) {",
+    "      return jsonOut({ ok: false, error: 'file_not_found' });",
+    "    }",
+    "    const file = files.next();",
+    "    return jsonOut({",
+    "      ok: true,",
+    "      updatedAt: file.getLastUpdated().toISOString(),",
+    "      content: file.getBlob().getDataAsString('UTF-8')",
+    "    });",
+    "  } catch (err) {",
+    "    return jsonOut({ ok: false, error: String(err) });",
+    "  }",
+    "}",
+    "",
+    "function doPost(e) {",
+    "  try {",
+    "    const payload = JSON.parse(e.postData.contents || '{}');",
+    "    if (payload.key !== SECRET_KEY) {",
+    "      return jsonOut({ ok: false, error: 'unauthorized' });",
+    "    }",
+    "    const content = String(payload.content || '');",
+    "    if (!content) return jsonOut({ ok: false, error: 'empty_content' });",
+    "    const folder = DriveApp.getFolderById(FOLDER_ID);",
+    "    const files = folder.getFilesByName(FILE_NAME);",
+    "    let file;",
+    "    if (files.hasNext()) {",
+    "      file = files.next();",
+    "      file.setContent(content);",
+    "    } else {",
+    "      file = folder.createFile(FILE_NAME, content, 'application/json');",
+    "    }",
+    "    return jsonOut({",
+    "      ok: true,",
+    "      fileId: file.getId(),",
+    "      updatedAt: file.getLastUpdated().toISOString()",
+    "    });",
+    "  } catch (err) {",
+    "    return jsonOut({ ok: false, error: String(err) });",
+    "  }",
+    "}"
+  ].join("\n");
+
+  function loadDriveCfg() {
+    const raw = safeGetStorage(DRIVE_KEY);
+    if (raw) {
+      try { driveCfg = Object.assign(driveCfg, JSON.parse(raw)); } catch (e) {}
+    }
+  }
+  loadDriveCfg();
+
+  const driveStatusBar = document.getElementById("driveStatusBar");
+  const driveUrlInput = document.getElementById("driveUrlInput");
+  const driveSecretInput = document.getElementById("driveSecretInput");
+  const driveAutoSaveChk = document.getElementById("driveAutoSaveChk");
+  const driveConfigDetails = document.getElementById("driveConfigDetails");
+
+  function refreshDriveUi(customMsg) {
+    driveUrlInput.value = driveCfg.scriptUrl || "";
+    driveSecretInput.value = driveCfg.secret || "112233";
+    driveAutoSaveChk.checked = driveCfg.autoSave !== false;
+    if (customMsg) {
+      driveStatusBar.textContent = customMsg;
+    } else if (!driveCfg.scriptUrl) {
+      driveStatusBar.textContent = "尚未配置 Google Drive 同步网址：展开下方配置，填入 Apps Script 网址即可开启自动存入 Drive。";
+      driveConfigDetails.open = true;
+    } else {
+      const modeTxt = driveCfg.autoSave !== false ? "自动存入已开启" : "手动模式";
+      driveStatusBar.textContent = `已连接 Google Drive（${modeTxt}） · ${driveCfg.lastSync ? "上次同步：" + driveCfg.lastSync : "随时可拉取或存入"}`;
+      driveConfigDetails.open = false;
+    }
+  }
+
+  function inspectArchiveStats(obj) {
+    const ch = Array.isArray(obj && obj.chapters) ? obj.chapters.length : 0;
+    const el = Array.isArray(obj && obj.editLog) ? obj.editLog.length : 0;
+    const prov = Array.isArray(obj && obj.currentDraft && obj.currentDraft.provenance) ? obj.currentDraft.provenance.length : 0;
+    const draftNum = (obj && obj.currentDraft && obj.currentDraft.num) ? String(obj.currentDraft.num) : "";
+    return { ch, el, prov, draftNum };
+  }
+
+  async function fetchRemoteDriveSnapshot() {
+    const base = driveCfg.scriptUrl.trim();
+    const sep = base.includes("?") ? "&" : "?";
+    const url = `${base}${sep}key=${encodeURIComponent((driveCfg.secret || "112233").trim())}&t=${Date.now()}`;
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const res = await resp.json();
+    if (!res || !res.ok) {
+      if (res && res.error === "file_not_found") return { exists: false };
+      throw new Error((res && res.error) || "Drive 检查失败");
+    }
+    let parsed = null;
+    try { parsed = res.content ? JSON.parse(res.content) : null; } catch (e) {}
+    return {
+      exists: true,
+      updatedAt: res.updatedAt || "",
+      stats: inspectArchiveStats(parsed)
+    };
+  }
+
+  async function pushToDrive(isAuto, forceOverwrite = false) {
+    if (!driveCfg.scriptUrl) {
+      if (!isAuto) {
+        driveConfigDetails.open = true;
+        showToast("请先填入 Google Apps Script 网址并保存");
+      }
+      return;
+    }
+    if (isAuto && driveConflictBlocked) {
+      return;
+    }
+    if (driveSyncInFlight) {
+      driveSyncPending = true;
+      return;
+    }
+    driveSyncInFlight = true;
+    const btn = document.getElementById("btnDrivePush");
+    if (btn) btn.disabled = true;
+    if (isAuto) {
+      updateHeader("正在校验云端版本...");
+    } else {
+      refreshDriveUi("正在校验云端版本并准备存入 Google Drive...");
+    }
+    try {
+      if (!forceOverwrite) {
+        const remote = await fetchRemoteDriveSnapshot();
+        if (remote && remote.exists) {
+          const remoteMs = remote.updatedAt ? Date.parse(remote.updatedAt) : 0;
+          const localKnownMs = driveCfg.remoteUpdatedAt ? Date.parse(driveCfg.remoteUpdatedAt) : 0;
+          const localStats = inspectArchiveStats(data);
+          const remoteStats = remote.stats || { ch: 0, el: 0, prov: 0, draftNum: "" };
+          const reasons = [];
+          if (remoteMs && (!localKnownMs || remoteMs > localKnownMs + 2000)) {
+            reasons.push(`云端修改时间（${new Date(remoteMs).toLocaleString()}）晚于本机上次同步基准`);
+          }
+          if (remoteStats.prov > 0 && localStats.prov === 0) {
+            reasons.push(`云端含 ${remoteStats.prov} 段溯源数据，而本机为 0`);
+          }
+          if (remoteStats.ch > localStats.ch) {
+            reasons.push(`云端已归档 ${remoteStats.ch} 章，多于本机的 ${localStats.ch} 章`);
+          }
+          if (remoteStats.el > localStats.el) {
+            reasons.push(`云端含 ${remoteStats.el} 条错题规则，多于本机的 ${localStats.el} 条`);
+          }
+          if (reasons.length > 0) {
+            driveConflictBlocked = true;
+            const summary = reasons.join("；");
+            updateHeader("⚠️ 已拦截：云端有更新版本");
+            refreshDriveUi(`⚠️ 已拦截写入（防倒灌保护）：${summary}。请先点「从 Drive 拉取最新」。`);
+            if (isAuto) {
+              showToast("⚠️ 云端有更新版本，已自动拦截覆盖！请先拉取最新", 4200);
+              if (!driveConflictModalShown) {
+                driveConflictModalShown = true;
+                openConfirm(
+                  "⚠️ 云端有更新版本（已拦截自动覆盖）",
+                  `检测到 Google Drive 上存在更新的存档，已自动阻止本机旧缓存回写：\n\n• ${reasons.join("\n• ")}\n\n点击「确认」立即从 Drive 拉取最新版本（推荐）；点击「取消」暂不拉取（自动上传将保持暂停）。`,
+                  () => {
+                    const pullBtn = document.getElementById("btnDrivePull");
+                    if (pullBtn) pullBtn.click();
+                  }
+                );
+              }
+            } else {
+              openConfirm(
+                "⚠️ 云端有更新版本，确定要强行覆盖吗？",
+                `防倒灌校验拦截了本次存入：\n\n• ${reasons.join("\n• ")}\n\n建议先点击「取消」，再点「⬇️ 从 Drive 拉取最新」同步云端内容。\n如果你确认要以当前页面内容强行覆盖云端，请点击「确认」。`,
+                () => {
+                  pushToDrive(false, true);
+                }
+              );
+            }
+            return;
+          }
+        }
+      }
+
+      if (isAuto) {
+        updateHeader("正在自动存入 Drive...");
+      } else {
+        refreshDriveUi("正在存入 Google Drive...");
+      }
+      const jsonStr = JSON.stringify(data, null, 2);
+      const resp = await fetch(driveCfg.scriptUrl.trim(), {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          key: (driveCfg.secret || "112233").trim(),
+          content: jsonStr
+        })
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const res = await resp.json();
+      if (!res || !res.ok) throw new Error((res && res.error) || "Drive 返回异常");
+      driveConflictBlocked = false;
+      driveConflictModalShown = false;
+      driveConflictBlocked = false;
+      driveConflictModalShown = false;
+      driveCfg.lastSync = new Date().toLocaleString();
+      if (res.updatedAt) driveCfg.remoteUpdatedAt = res.updatedAt;
+      if (res.updatedAt) driveCfg.remoteUpdatedAt = res.updatedAt;
+      safeSetStorage(DRIVE_KEY, JSON.stringify(driveCfg));
+      updateHeader(isAuto ? "已自动存入 Drive" : "已存入 Drive");
+      refreshDriveUi(`已存入 Google Drive（${data.chapters.length} 章 · ${driveCfg.lastSync}）`);
+      if (!isAuto) showToast("已存入 Google Drive 文件夹！");
+    } catch (err) {
+      updateHeader(isAuto ? "已存本地（Drive 同步失败）" : "Drive 存入失败");
+      refreshDriveUi("存入失败：" + (err.message || err));
+      if (!isAuto) showToast("存入 Drive 失败，请检查网址、密钥或权限");
+    } finally {
+      driveSyncInFlight = false;
+      if (btn) btn.disabled = false;
+      if (driveSyncPending && !driveConflictBlocked) {
+        driveSyncPending = false;
+        scheduleDriveAutoSave();
+      } else {
+        driveSyncPending = false;
+      }
+    }
+  }
+
+  function scheduleDriveAutoSave() {
+    if (!driveCfg.scriptUrl || driveCfg.autoSave === false) return;
+    if (driveAutoTimer) clearTimeout(driveAutoTimer);
+    driveAutoTimer = setTimeout(() => {
+      driveAutoTimer = null;
+      pushToDrive(true);
+    }, 5000);
+  }
+
+  driveAutoSaveChk.addEventListener("change", () => {
+    driveCfg.autoSave = !!driveAutoSaveChk.checked;
+    safeSetStorage(DRIVE_KEY, JSON.stringify(driveCfg));
+    refreshDriveUi();
+    showToast(driveCfg.autoSave ? "已开启停顿 5 秒自动存入 Drive" : "已关闭自动存入（仍可手动点击存入）");
+  });
+
+  document.getElementById("btnDriveSave").addEventListener("click", () => {
+    driveCfg.scriptUrl = (driveUrlInput.value || "").trim();
+    driveCfg.secret = (driveSecretInput.value || "").trim() || "112233";
+    driveCfg.autoSave = !!driveAutoSaveChk.checked;
+    safeSetStorage(DRIVE_KEY, JSON.stringify(driveCfg));
+    refreshDriveUi();
+    showToast(driveCfg.scriptUrl ? "Google Drive 同步配置已保存" : "已保存（网址为空）");
+  });
+
+  document.getElementById("btnDriveClear").addEventListener("click", () => {
+    driveCfg.scriptUrl = "";
+    safeSetStorage(DRIVE_KEY, JSON.stringify(driveCfg));
+    refreshDriveUi();
+    showToast("已清除本机 Drive 同步配置");
+  });
+
+  document.getElementById("btnCopyGasCode").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(GAS_TEMPLATE);
+      showToast("已复制 Apps Script 代码！去 script.google.com 粘贴部署即可");
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = GAS_TEMPLATE;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("已复制 Apps Script 代码！");
+    }
+  });
+
+  document.getElementById("btnDrivePush").addEventListener("click", () => pushToDrive(false));
+
+  document.getElementById("btnDrivePull").addEventListener("click", async () => {
+    if (!driveCfg.scriptUrl) {
+      driveConfigDetails.open = true;
+      showToast("请先填入 Google Apps Script 网址并保存");
+      return;
+    }
+    const btn = document.getElementById("btnDrivePull");
+    btn.disabled = true;
+    refreshDriveUi("正在从 Google Drive 拉取最新存档...");
+    try {
+      const base = driveCfg.scriptUrl.trim();
+      const sep = base.includes("?") ? "&" : "?";
+      const url = `${base}${sep}key=${encodeURIComponent((driveCfg.secret || "112233").trim())}&t=${Date.now()}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const res = await resp.json();
+      if (!res || !res.ok || !res.content) throw new Error((res && res.error) || "Drive 存档为空");
+      const parsed = JSON.parse(res.content);
+      data = normalizeData(parsed);
+      initDefaultOpenUnits();
+      safeSetStorage(STORAGE_KEY, JSON.stringify(data));
+      driveCfg.lastSync = new Date().toLocaleString();
+      safeSetStorage(DRIVE_KEY, JSON.stringify(driveCfg));
+      updateHeader("已从 Drive 拉取");
+      refreshDriveUi(`拉取成功（${data.chapters.length} 章 · 当前：${data.currentDraft.num}）`);
+      render();
+      showToast(`已从 Drive 拉取：${data.chapters.length} 章 · ${data.chronicleBook.leaves.length} 叶节点`);
+    } catch (err) {
+      refreshDriveUi("拉取失败：" + (err.message || err));
+      showToast("从 Drive 拉取失败，请检查网址、密钥或网络");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  const CLOUD_KEY = "baishi_newbook_workbench_cloud_v1";
+  let cloudCfg = {
+    repo: "2034909041zym1-boop/baishi-workbench-data",
+    path: "archive.json",
+    token: "",
+    lastSync: ""
+  };
+
+  function loadCloudCfg() {
+    const raw = safeGetStorage(CLOUD_KEY);
+    if (raw) {
+      try { cloudCfg = Object.assign(cloudCfg, JSON.parse(raw)); } catch (e) {}
+    }
+  }
+  loadCloudCfg();
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = String(b64 || "").replace(/\s+/g, "");
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  const cloudOverlay = document.getElementById("cloudOverlay");
+  const cloudStatusBar = document.getElementById("cloudStatusBar");
+  const cloudRepoInput = document.getElementById("cloudRepoInput");
+  const cloudPathInput = document.getElementById("cloudPathInput");
+  const cloudTokenInput = document.getElementById("cloudTokenInput");
+  const cloudConfigDetails = document.getElementById("cloudConfigDetails");
+
+  function refreshCloudUi(customMsg) {
+    cloudRepoInput.value = cloudCfg.repo || "2034909041zym1-boop/baishi-workbench-data";
+    cloudPathInput.value = cloudCfg.path || "archive.json";
+    cloudTokenInput.value = cloudCfg.token || "";
+    if (customMsg) {
+      cloudStatusBar.textContent = customMsg;
+    } else if (!cloudCfg.token) {
+      cloudStatusBar.textContent = "尚未配置 Token：请展开下方「云同步配置」粘贴你的 GitHub Token（每台设备只需填一次）。";
+      cloudConfigDetails.open = true;
+    } else {
+      cloudStatusBar.textContent = `已连接私有仓库 ${cloudCfg.repo} · ${cloudCfg.lastSync ? "上次同步：" + cloudCfg.lastSync : "随时可拉取或推送"}`;
+      cloudConfigDetails.open = false;
+    }
+  }
+
+  document.getElementById("btnCloud").addEventListener("click", () => {
+    refreshDriveUi();
+    refreshCloudUi();
+    cloudOverlay.classList.remove("hidden");
+  });
+  document.getElementById("btnCloseCloud").addEventListener("click", () => {
+    cloudOverlay.classList.add("hidden");
+  });
+  cloudOverlay.addEventListener("click", e => {
+    if (e.target === cloudOverlay) cloudOverlay.classList.add("hidden");
+  });
+
+  document.getElementById("btnCloudSave").addEventListener("click", () => {
+    cloudCfg.repo = (cloudRepoInput.value || "").trim() || "2034909041zym1-boop/baishi-workbench-data";
+    cloudCfg.path = (cloudPathInput.value || "").trim() || "archive.json";
+    cloudCfg.token = (cloudTokenInput.value || "").trim();
+    safeSetStorage(CLOUD_KEY, JSON.stringify(cloudCfg));
+    refreshCloudUi();
+    showToast(cloudCfg.token ? "云同步配置已保存至本机" : "已保存（Token 为空）");
+  });
+
+  document.getElementById("btnCloudClear").addEventListener("click", () => {
+    cloudCfg.token = "";
+    safeSetStorage(CLOUD_KEY, JSON.stringify(cloudCfg));
+    refreshCloudUi();
+    showToast("已清除本机保存的 Token");
+  });
+
+  async function ghCloudFetchFile() {
+    const repo = cloudCfg.repo.trim();
+    const fpath = cloudCfg.path.trim();
+    const url = `https://api.github.com/repos/${repo}/contents/${fpath}?t=${Date.now()}`;
+    const resp = await fetch(url, {
+      headers: {
+        "Authorization": `Bearer ${cloudCfg.token}`,
+        "Accept": "application/vnd.github+json"
+      }
+    });
+    return resp;
+  }
+
+  document.getElementById("btnCloudPull").addEventListener("click", async () => {
+    if (!cloudCfg.token) {
+      cloudConfigDetails.open = true;
+      showToast("请先在下方填入 GitHub Token 并保存");
+      return;
+    }
+    const btn = document.getElementById("btnCloudPull");
+    btn.disabled = true;
+    refreshCloudUi("正在从 GitHub 私有仓库拉取最新存档...");
+    try {
+      const resp = await ghCloudFetchFile();
+      if (!resp.ok) {
+        const errTxt = await resp.text();
+        throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+      }
+      const meta = await resp.json();
+      let rawJson = "";
+      if (meta.content) {
+        rawJson = base64ToUtf8(meta.content);
+      } else if (meta.download_url) {
+        const rawResp = await fetch(meta.download_url, {
+          headers: { "Authorization": `Bearer ${cloudCfg.token}` }
+        });
+        rawJson = await rawResp.text();
+      } else {
+        throw new Error("云端文件为空");
+      }
+      const parsed = JSON.parse(rawJson);
+      data = normalizeData(parsed);
+      initDefaultOpenUnits();
+      safeSetStorage(STORAGE_KEY, JSON.stringify(data));
+      cloudCfg.lastSync = new Date().toLocaleString();
+      safeSetStorage(CLOUD_KEY, JSON.stringify(cloudCfg));
+      updateHeader("云端拉取成功");
+      refreshCloudUi(`拉取成功（${data.chapters.length} 章 · 当前：${data.currentDraft.num}）`);
+      render();
+      showToast(`已从云端拉取：${data.chapters.length} 章 · ${data.chronicleBook.leaves.length} 叶节点`);
+    } catch (err) {
+      refreshCloudUi("拉取失败：" + (err.message || err));
+      showToast("云端拉取失败，请检查 Token 权限或网络");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("btnCloudPush").addEventListener("click", async () => {
+    if (!cloudCfg.token) {
+      cloudConfigDetails.open = true;
+      showToast("请先在下方填入 GitHub Token 并保存");
+      return;
+    }
+    const btn = document.getElementById("btnCloudPush");
+    btn.disabled = true;
+    refreshCloudUi("正在推送本地存档到 GitHub 私有仓库...");
+    try {
+      let sha = undefined;
+      const checkResp = await ghCloudFetchFile();
+      if (checkResp.ok) {
+        const existing = await checkResp.json();
+        sha = existing.sha;
+      } else if (checkResp.status !== 404) {
+        throw new Error(`检查云端状态失败 HTTP ${checkResp.status}`);
+      }
+      const jsonStr = JSON.stringify(data, null, 2);
+      const b64 = utf8ToBase64(jsonStr);
+      const repo = cloudCfg.repo.trim();
+      const fpath = cloudCfg.path.trim();
+      const putBody = {
+        message: `Sync ${data.currentDraft.num || "archive"} (${new Date().toISOString()})`,
+        content: b64
+      };
+      if (sha) putBody.sha = sha;
+      const putResp = await fetch(`https://api.github.com/repos/${repo}/contents/${fpath}`, {
+        method: "PUT",
+        headers: {
+          "Authorization": `Bearer ${cloudCfg.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(putBody)
+      });
+      if (!putResp.ok) {
+        const errTxt = await putResp.text();
+        throw new Error(`HTTP ${putResp.status}: ${errTxt.slice(0, 120)}`);
+      }
+      cloudCfg.lastSync = new Date().toLocaleString();
+      safeSetStorage(CLOUD_KEY, JSON.stringify(cloudCfg));
+      updateHeader("云端推送成功");
+      refreshCloudUi(`推送成功（${cloudCfg.lastSync}），换设备点拉取即可同步`);
+      showToast("已推送到 GitHub 私有仓库");
+    } catch (err) {
+      refreshCloudUi("推送失败：" + (err.message || err));
+      showToast("云端推送失败，请检查 Token 权限或网络");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+
+
+  document.getElementById("btnTheme").addEventListener("click", () => {
+    prefs.theme = prefs.theme === "dark" ? "light" : "dark";
+    safeSetStorage(PREFS_KEY, JSON.stringify(prefs));
+    applyTheme();
+  });
+
+  // PIN Lock & Settings
+  document.getElementById("btnPinUnlock").addEventListener("click", () => {
+    const val = document.getElementById("pinInput").value.trim();
+    if (val === String(data.accessPin || "112233")) {
+      document.getElementById("pinOverlay").classList.add("hidden");
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").textContent = "";
+      showToast("已解锁工作台");
+    } else {
+      document.getElementById("pinError").textContent = "PIN 码不正确，请重试";
+    }
+  });
+  document.getElementById("pinInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") document.getElementById("btnPinUnlock").click();
+  });
+
+  document.getElementById("btnSettings").addEventListener("click", () => {
+    document.getElementById("chkPinEnabled").checked = !!prefs.pinEnabled;
+    document.getElementById("inputNewPin").value = data.accessPin || "112233";
+    const sizeKB = (new Blob([JSON.stringify(data)]).size / 1024).toFixed(1);
+    document.getElementById("storageInfo").textContent = `当前本机缓存占用约 ${sizeKB} KB（浏览器单域上限通常约 5000 KB）。`;
+    document.getElementById("settingsOverlay").classList.remove("hidden");
+  });
+
+  document.getElementById("btnSettingsClose").addEventListener("click", () => {
+    document.getElementById("settingsOverlay").classList.add("hidden");
+  });
+
+  document.getElementById("btnSettingsSave").addEventListener("click", () => {
+    const newPin = document.getElementById("inputNewPin").value.trim();
+    if (!newPin) {
+      showToast("PIN 码不能为空");
+      return;
+    }
+    prefs.pinEnabled = document.getElementById("chkPinEnabled").checked;
+    data.accessPin = newPin;
+    safeSetStorage(PREFS_KEY, JSON.stringify(prefs));
+    safeSetStorage(STORAGE_KEY, JSON.stringify(data));
+    document.getElementById("settingsOverlay").classList.add("hidden");
+    showToast(prefs.pinEnabled ? "已开启 PIN 码锁并保存" : "已保存设置（PIN 锁关闭）");
+  });
+
+  document.getElementById("btnClearLocal").addEventListener("click", () => {
+    document.getElementById("settingsOverlay").classList.add("hidden");
+    openConfirm("清空本机缓存", "将清除浏览器内保存的全部存档并恢复空壳状态（不影响你已导出的 .json 文件）。确定继续？", () => {
+      safeRemoveStorage(STORAGE_KEY);
+      data = createEmptyData();
+      initDefaultOpenUnits();
+      updateHeader("已清空缓存");
+      render();
+      showToast("已恢复空壳状态");
+    });
+  });
+
+  document.getElementById("btnConfirmCancel").addEventListener("click", () => {
+    document.getElementById("confirmOverlay").classList.add("hidden");
+    confirmCallback = null;
+  });
+  document.getElementById("btnConfirmOk").addEventListener("click", () => {
+    document.getElementById("confirmOverlay").classList.add("hidden");
+    if (confirmCallback) confirmCallback();
+    confirmCallback = null;
+  });
+
+  loadAll();
+  render();
+})();
+</script>
+</body>
+</html>
