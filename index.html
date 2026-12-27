@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>《百世求道：从凡俗死局开始长生》· 写作工作台 v4.0</title>
+<title>《百世求道：从凡俗死局开始长生》· 写作工作台 v4.1</title>
 <style>
 :root {
   --bg: #F6F3EC;
@@ -815,6 +815,44 @@ textarea { resize: vertical; min-height: 74px; }
   margin-bottom: 10px;
 }
 
+/* v4.1 Chessboard & DNA Panels */
+.debt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (min-width: 720px) {
+  .debt-grid { grid-template-columns: 1fr 1fr; }
+}
+.debt-card {
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 9px;
+  padding: 9px 11px;
+  background: var(--surface);
+}
+.debt-card.red { border-left-color: var(--accent); background: var(--accent-soft); }
+.debt-card.warn { border-left-color: var(--gold); background: var(--warn-soft); }
+.debt-card.ok { border-left-color: var(--jade); background: var(--jade-soft); }
+.debt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.dna-pill-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (min-width: 720px) {
+  .dna-pill-grid { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 560px) {
   .hide-xs { display: none; }
   .topbar-inner { padding: 8px 10px; }
@@ -847,7 +885,7 @@ textarea { resize: vertical; min-height: 74px; }
 
 <nav class="tabbar-wrap">
   <div class="tabbar" id="tabbar">
-    <button class="tab-btn active" data-tab="meta">1. 总纲与基线</button>
+    <button class="tab-btn active" data-tab="meta">1. 棋盘与总纲</button>
     <button class="tab-btn" data-tab="characters">2. 人物档案</button>
     <button class="tab-btn" data-tab="volumes">3. 卷纲规划</button>
     <button class="tab-btn" data-tab="chapters">4. 章节与正文</button>
@@ -1167,7 +1205,9 @@ textarea { resize: vertical; min-height: 74px; }
   let storageBackend = "IndexedDB";
 
   const uiState = {
-    benchOpen: true,
+    chessOpen: true,
+    dnaOpen: false,
+    benchOpen: false,
     benchSearch: "",
     charFaction: "all",
     charQuery: "",
@@ -1349,7 +1389,7 @@ textarea { resize: vertical; min-height: 74px; }
   function updateHeader(statusNote) {
     const displayTitle = data.meta.title || "《百世求道：从凡俗死局开始长生》";
     document.getElementById("headerTitle").textContent = displayTitle;
-    document.title = displayTitle + " · 写作工作台 v4.0";
+    document.title = displayTitle + " · 写作工作台 v4.1";
     const writtenCount = data.chapters.filter(isChapterWritten).length;
     const chCount = data.chapters.length;
     const charCount = data.characters.length;
@@ -1429,11 +1469,134 @@ textarea { resize: vertical; min-height: 74px; }
     else if (activeTab === "chronicle") renderChronicle(root);
   }
 
-  // ==================== 1. Meta & Benchmark Corpus Baseline Tab ====================
+  // ==================== 1. Chessboard, DNA & Meta Tab (v4.1) ====================
   function renderMeta(root) {
     const m = data.meta;
     const bc = data.benchmarkCorpus;
     const bl = bc && bc.baseline;
+    const cb = data.activeChessboard;
+    const cv = data.comedyAndBehaviorVault;
+    const pdna = data.plotDNA;
+    const rdna = data.reincarnationDNA;
+
+    // Panel A: Active Chessboard & 4-Dim Debt Radar
+    let chessHtml = "";
+    if (cb && typeof cb === "object") {
+      const debts = Array.isArray(cb.debtTracker) ? cb.debtTracker : [];
+      const factions = Array.isArray(cb.factions) ? cb.factions : [];
+      const hooks = Array.isArray(cb.primedHooks) ? cb.primedHooks : [];
+      const redCnt = debts.filter(d => String(d.level || "").includes("🔴")).length;
+      chessHtml = `
+        <div class="acc-group">
+          <button class="acc-head" id="btnToggleChess">
+            <div>
+              <div class="acc-title">♟️ 实时活棋盘 & 4 维欠账雷达${cb.asOfChapter !== undefined ? `（截至第 ${cb.asOfChapter} 章）` : ""}</div>
+              <div class="acc-meta">${escapeHtml(cb.currentLife || "全自动推进中")} · ${factions.length} 方势力 · ${redCnt ? `🔴 ${redCnt} 项红灯待还债` : "✅ 无红灯欠账"}</div>
+            </div>
+            <span class="acc-meta">${uiState.chessOpen ? "收起 ▲" : "展开 ▼"}</span>
+          </button>
+          <div id="chessBody" class="${uiState.chessOpen ? "acc-body" : "hidden"}">
+            <div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:6px;">🎯 4 维爽点 / 喜剧 / 轮回欠账雷达（点红黄绿灯可切换状态）</div>
+            <div class="debt-grid">
+              ${debts.map((dt, idx) => {
+                const lv = String(dt.level || "🟡");
+                const cls = lv.includes("🔴") ? "red" : lv.includes("🟢") ? "ok" : "warn";
+                return `
+                  <div class="debt-card ${cls}">
+                    <div class="debt-top">
+                      <button class="btn btn-sm" style="min-height:26px;padding:2px 8px;" data-cycle-debt="${idx}" title="点击切换 🔴 / 🟡 / 🟢">${escapeHtml(lv)} ${escapeHtml(dt.item || "")}</button>
+                      <span style="font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;">沉寂 <input type="number" min="0" style="width:52px;padding:2px 5px;font-size:12px;" data-debt-since="${idx}" value="${Number(dt.chaptersSince || 0)}"> 章</span>
+                    </div>
+                    <input type="text" style="font-size:12.5px;padding:5px 8px;" data-debt-sug="${idx}" value="${escapeHtml(dt.suggestion || "")}" placeholder="建议还债方式...">
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            ${hooks.length ? `
+              <div style="margin-bottom:10px;">
+                <div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:5px;">⚡ 待引爆钩子（primedHooks）</div>
+                ${hooks.map(hk => `<div class="baseline-box" style="margin-bottom:6px;"><strong>[${escapeHtml(hk.id || "HK")}] ${escapeHtml(hk.name || "")}</strong> · 触发：${escapeHtml(hk.trigger || "")}<br><span style="color:var(--text-muted);">爆点：${escapeHtml(hk.payoff || "")}</span></div>`).join("")}
+              </div>
+            ` : ""}
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+              <div style="font-size:12.5px;font-weight:700;color:var(--primary);">🗺️ 活跃势力【意图 × 信息盲区】（${factions.length} 方）</div>
+              <button class="btn btn-primary btn-sm" id="btnAddFaction">+ 新增势力</button>
+            </div>
+            ${factions.map((fc, idx) => `
+              <div class="item-card">
+                <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap;">
+                  <input type="text" style="flex:1;min-width:140px;font-weight:700;padding:4px 8px;" data-facidx="${idx}" data-facf="name" value="${escapeHtml(fc.name || "")}" placeholder="势力名">
+                  <input type="text" style="flex:1;min-width:140px;padding:4px 8px;font-size:12.5px;" data-facidx="${idx}" data-facf="status" value="${escapeHtml(fc.status || "")}" placeholder="当前位置/状态">
+                  <button class="btn btn-danger btn-sm" style="min-height:28px;padding:2px 7px;" data-del-fac="${idx}">删</button>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>当前意图</label><textarea style="min-height:52px;font-size:13px;" data-facidx="${idx}" data-facf="intent">${escapeHtml(fc.intent || "")}</textarea></div>
+                  <div class="field"><label>信息盲区（冲突撞车源头）</label><textarea style="min-height:52px;font-size:13px;" data-facidx="${idx}" data-facf="blindspot">${escapeHtml(fc.blindspot || "")}</textarea></div>
+                </div>
+                <div class="field"><label>可用筹码与武力</label><input type="text" style="font-size:13px;" data-facidx="${idx}" data-facf="assets" value="${escapeHtml(fc.assets || "")}"></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // Panel B: Comedy Running Gags & 8 Benchmark Plot Blueprints
+    let dnaHtml = "";
+    if (cv || pdna || rdna) {
+      const gags = (cv && Array.isArray(cv.runningGags)) ? cv.runningGags : [];
+      const bps = (pdna && Array.isArray(pdna.arcBlueprints)) ? pdna.arcBlueprints : [];
+      const oldSix = (cv && Array.isArray(cv.protagonistOldSixPrinciples)) ? cv.protagonistOldSixPrinciples : [];
+      const ladder = (rdna && Array.isArray(rdna.anchorLadder)) ? rdna.anchorLadder : [];
+      dnaHtml = `
+        <div class="acc-group">
+          <button class="acc-head" id="btnToggleDna">
+            <div>
+              <div class="acc-title">🎭 跨世回旋镖台账 & 8 套对标剧情/老六基因库</div>
+              <div class="acc-meta">${gags.length} 条回旋镖 · ${bps.length} 套跨世骨架(BS-01..08) · ${oldSix.length} 条老六行为准则 · 尺度：轻度成人反差幽默</div>
+            </div>
+            <span class="acc-meta">${uiState.dnaOpen ? "收起 ▲" : "展开 ▼"}</span>
+          </button>
+          <div id="dnaBody" class="${uiState.dnaOpen ? "acc-body" : "hidden"}">
+            ${cv && cv.comedyScalePreference ? `<div class="baseline-box" style="margin-bottom:10px;"><strong>喜剧与尺度定位：</strong>${escapeHtml(cv.comedyScalePreference)}</div>` : ""}
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+              <div style="font-size:12.5px;font-weight:700;color:var(--primary);">🪃 跨世回旋镖台账（Running Gags）</div>
+              <button class="btn btn-primary btn-sm" id="btnAddGag">+ 新增回旋镖</button>
+            </div>
+            ${gags.map((rg, idx) => `
+              <div class="item-card">
+                <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap;">
+                  <span class="badge badge-gold">${escapeHtml(rg.id || ("RG-" + (idx + 1)))}</span>
+                  <input type="text" style="flex:1;min-width:120px;font-weight:700;padding:4px 8px;font-size:13px;" data-gagidx="${idx}" data-gagf="name" value="${escapeHtml(rg.name || "")}" placeholder="回旋镖名">
+                  <input type="text" style="width:140px;padding:4px 8px;font-size:12.5px;" data-gagidx="${idx}" data-gagf="owner" value="${escapeHtml(rg.owner || "")}" placeholder="关联角色">
+                  <span style="font-size:12px;color:var(--text-muted);">上次 Ch.<input type="number" min="0" style="width:48px;padding:2px 4px;font-size:12px;" data-gagidx="${idx}" data-gagf="lastUsedCh" value="${Number(rg.lastUsedCh || 0)}"></span>
+                  <button class="btn btn-danger btn-sm" style="min-height:26px;padding:2px 7px;" data-del-gag="${idx}">删</button>
+                </div>
+                <textarea style="min-height:48px;font-size:12.5px;" data-gagidx="${idx}" data-gagf="evolution">${escapeHtml(rg.evolution || "")}</textarea>
+              </div>
+            `).join("")}
+            ${bps.length ? `
+              <div style="font-size:12.5px;font-weight:700;color:var(--primary);margin:10px 0 6px;">🧩 8 套《百世修长生》高复用跨世剧情骨架（plot-pack 自动匹配）</div>
+              <div class="dna-pill-grid">
+                ${bps.map(bp => `
+                  <div class="baseline-box">
+                    <strong>[${escapeHtml(bp.id)}] ${escapeHtml(bp.name)}</strong>
+                    <div style="color:var(--text-muted);margin-top:3px;">${escapeHtml(bp.coreMechanism || "")}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+            ${ladder.length ? `
+              <div style="font-size:12.5px;font-weight:700;color:var(--primary);margin:8px 0 5px;">🪨 《百世道碑》锚点跃迁阶梯与防重复换轨铁律</div>
+              <div class="baseline-box">
+                ${ladder.map(a => `<div><strong>${escapeHtml(a.anchor)}</strong>（${escapeHtml(a.stage)}）：${escapeHtml(a.point)}</div>`).join("")}
+                ${rdna.antiRepetitionClassSwitchLaw ? `<div style="margin-top:5px;color:var(--accent);">${escapeHtml(rdna.antiRepetitionClassSwitchLaw)}</div>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
 
     let benchHtml = "";
     if (bc && bl) {
@@ -1462,7 +1625,7 @@ textarea { resize: vertical; min-height: 74px; }
               ${renderBlCard("成熟期（第 180–256 章）", bl.mature180to256)}
             </div>
             <div class="toolbar" style="margin-bottom:6px;">
-              <input type="text" class="search-input" id="benchSearchInput" placeholder="输入对标原著章号或标题关键词（如：1 / 重来 / 卖）抽读《百世修长生》..." value="${escapeHtml(uiState.benchSearch)}">
+              <input type="text" class="search-input" id="benchSearchInput" placeholder="输入对标原著章号或标题关键词（如：1 / 两头骗 / 加钱）抽读《百世修长生》..." value="${escapeHtml(uiState.benchSearch)}">
               <button class="btn btn-primary btn-sm" id="btnReadBench1">📖 读第1章</button>
             </div>
             <div id="benchMatches" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
@@ -1475,10 +1638,12 @@ textarea { resize: vertical; min-height: 74px; }
       m.schemaVersion ? `Schema v${m.schemaVersion}` : "",
       data._agentBoot && data._agentBoot.protocolVersion ? `协议 ${data._agentBoot.protocolVersion}` : "",
       data.embeddedEngine && data.embeddedEngine.version ? `引擎 v${data.embeddedEngine.version}` : "",
-      m.updatedAt ? `最近归档/更新：${m.updatedAt}` : ""
+      m.updatedAt ? `最近更新：${m.updatedAt}` : ""
     ].filter(Boolean).join(" · ");
 
     root.innerHTML = `
+      ${chessHtml}
+      ${dnaHtml}
       ${benchHtml}
       <div class="card">
         <div class="card-header">
@@ -1504,6 +1669,81 @@ textarea { resize: vertical; min-height: 74px; }
         <div class="field"><label>卷尾与终局方向</label><textarea data-meta="endingHook">${escapeHtml(m.endingHook)}</textarea></div>
       </div>
     `;
+
+    const btnToggleChess = document.getElementById("btnToggleChess");
+    if (btnToggleChess && cb) {
+      btnToggleChess.addEventListener("click", () => {
+        uiState.chessOpen = !uiState.chessOpen;
+        document.getElementById("chessBody").className = uiState.chessOpen ? "acc-body" : "hidden";
+        btnToggleChess.querySelector(".acc-meta:last-child").textContent = uiState.chessOpen ? "收起 ▲" : "展开 ▼";
+      });
+      root.querySelectorAll("[data-cycle-debt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.cycleDebt);
+          const cur = String(cb.debtTracker[idx].level || "🟡");
+          cb.debtTracker[idx].level = cur.includes("🔴") ? "🟡" : cur.includes("🟡") ? "🟢" : "🔴";
+          scheduleSave();
+          renderMeta(root);
+        });
+      });
+      root.querySelectorAll("[data-debt-since]").forEach(el => {
+        el.addEventListener("input", () => { cb.debtTracker[Number(el.dataset.debtSince)].chaptersSince = Number(el.value || 0); scheduleSave(); });
+      });
+      root.querySelectorAll("[data-debt-sug]").forEach(el => {
+        el.addEventListener("input", () => { cb.debtTracker[Number(el.dataset.debtSug)].suggestion = el.value; scheduleSave(); });
+      });
+      root.querySelectorAll("[data-facf]").forEach(el => {
+        el.addEventListener("input", () => { cb.factions[Number(el.dataset.facidx)][el.dataset.facf] = el.value; scheduleSave(); });
+      });
+      root.querySelectorAll("[data-del-fac]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.delFac);
+          openConfirm("删除势力", `确定移除「${cb.factions[idx].name || "该势力"}」吗？`, () => { cb.factions.splice(idx, 1); scheduleSave(); renderMeta(root); });
+        });
+      });
+      const btnAddFac = document.getElementById("btnAddFaction");
+      if (btnAddFac) {
+        btnAddFac.addEventListener("click", () => {
+          if (!Array.isArray(cb.factions)) cb.factions = [];
+          cb.factions.push({ name: "新势力", status: "", intent: "", blindspot: "", assets: "" });
+          scheduleSave();
+          renderMeta(root);
+        });
+      }
+    }
+
+    const btnToggleDna = document.getElementById("btnToggleDna");
+    if (btnToggleDna) {
+      btnToggleDna.addEventListener("click", () => {
+        uiState.dnaOpen = !uiState.dnaOpen;
+        document.getElementById("dnaBody").className = uiState.dnaOpen ? "acc-body" : "hidden";
+        btnToggleDna.querySelector(".acc-meta:last-child").textContent = uiState.dnaOpen ? "收起 ▲" : "展开 ▼";
+      });
+      if (cv && Array.isArray(cv.runningGags)) {
+        root.querySelectorAll("[data-gagf]").forEach(el => {
+          el.addEventListener("input", () => {
+            const f = el.dataset.gagf;
+            cv.runningGags[Number(el.dataset.gagidx)][f] = f === "lastUsedCh" ? Number(el.value || 0) : el.value;
+            scheduleSave();
+          });
+        });
+        root.querySelectorAll("[data-del-gag]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.delGag);
+            openConfirm("删除回旋镖", `确定删除「${cv.runningGags[idx].name || "该条"}」吗？`, () => { cv.runningGags.splice(idx, 1); scheduleSave(); renderMeta(root); });
+          });
+        });
+        const btnAddGag = document.getElementById("btnAddGag");
+        if (btnAddGag) {
+          btnAddGag.addEventListener("click", () => {
+            const n = cv.runningGags.length + 1;
+            cv.runningGags.push({ id: `RG-${String(n).padStart(2, "0")}`, name: "新回旋镖梗", owner: "沈长庚", evolution: "", lastUsedCh: 0, status: "待触发" });
+            scheduleSave();
+            renderMeta(root);
+          });
+        }
+      }
+    }
 
     function updateBenchMatches() {
       const box = document.getElementById("benchMatches");
@@ -2545,6 +2785,8 @@ textarea { resize: vertical; min-height: 74px; }
     if (!d.reworkNotes || typeof d.reworkNotes !== "object") d.reworkNotes = {};
     const ps = data._pipelineState || {};
     const br = ps.blindReview;
+    const immChs = (ps.immersion && Array.isArray(ps.immersion.selectedChapters)) ? ps.immersion.selectedChapters : [];
+    const immBtns = immChs.map(cn => `<button class="btn btn-sm" data-bench-ch="${cn}">📖 浸泡·第${cn}章</button>`).join("");
     const boundFids = (ps.armed && ps.armed.boundFragIds) || (ps.packed && ps.packed.pickedFragIds) || [];
     const fvMap = new Map((data.fragmentVault || []).map(f => [f.fragId, f]));
     const boundChBtns = boundFids.map(fid => {
@@ -2552,19 +2794,20 @@ textarea { resize: vertical; min-height: 74px; }
       if (!fv) return "";
       return `<button class="btn btn-sm" data-bench-ch="${fv.ch}">📖 ${escapeHtml(fid)} · 第${fv.ch}章</button>`;
     }).filter(Boolean).join("");
+    const allRefBtns = immBtns + boundChBtns;
 
     let reviewStripHtml = "";
-    if (br || boundChBtns) {
+    if (br || allRefBtns) {
       reviewStripHtml = `
         <div class="info-strip">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;" id="btnToggleReviewBar">
-            <span><strong>⚖️ 1+2 双盲审稿回执 & 本轮绑定字帖</strong>${br ? `（第 ${br.chapter} 章已过双盲）` : ""}${boundFids.length ? ` · ${boundFids.length} 条《百世修长生》样本` : ""}</span>
+            <span><strong>⚖️ 1+2 双盲审稿回执 & 本轮浸泡/绑定对标章</strong>${br ? `（第 ${br.chapter} 章已过双盲）` : ""}${immChs.length ? ` · ${immChs.length} 章整篇浸泡` : ""}${boundFids.length ? ` · ${boundFids.length} 条字帖` : ""}</span>
             <span style="color:var(--text-muted);">${uiState.reviewBarOpen ? "收起 ▲" : "点击展开查看 ▼"}</span>
           </div>
           <div id="reviewBarBody" class="${uiState.reviewBarOpen ? "" : "hidden"}" style="margin-top:8px;">
             ${br && br.reviewerA ? `<div style="margin-bottom:5px;"><strong>审稿官 A：</strong>${escapeHtml(br.reviewerA)}</div>` : ""}
             ${br && br.reviewerB ? `<div style="margin-bottom:6px;"><strong>审稿官 B：</strong>${escapeHtml(br.reviewerB)}</div>` : ""}
-            ${boundChBtns ? `<div style="color:var(--text-muted);margin-bottom:4px;">点击直接抽读本轮绑定的《百世修长生》原著章：</div><div class="strip-pills">${boundChBtns}</div>` : ""}
+            ${allRefBtns ? `<div style="color:var(--text-muted);margin-bottom:4px;">点击直接抽读本轮浸泡/绑定的《百世修长生》原著章：</div><div class="strip-pills">${allRefBtns}</div>` : ""}
           </div>
         </div>
       `;
@@ -3299,6 +3542,10 @@ textarea { resize: vertical; min-height: 74px; }
     if (Array.isArray(patch.editLog) && patch.editLog.length) { data.editLog = upsertArrayByKey(data.editLog, patch.editLog, x => x.id); stats.push(`错题库+${patch.editLog.length}`); }
     if (Array.isArray(patch.fragmentVault) && patch.fragmentVault.length) { data.fragmentVault = upsertArrayByKey(data.fragmentVault || [], patch.fragmentVault, x => x.fragId); stats.push(`字帖+${patch.fragmentVault.length}`); }
     if (Array.isArray(patch.microSceneDeck) && patch.microSceneDeck.length) { data.microSceneDeck = upsertArrayByKey(data.microSceneDeck || [], patch.microSceneDeck, x => x.id); stats.push(`微观卡+${patch.microSceneDeck.length}`); }
+    if (patch.reincarnationDNA && typeof patch.reincarnationDNA === "object") { data.reincarnationDNA = patch.reincarnationDNA; stats.push("轮回基因"); }
+    if (patch.plotDNA && typeof patch.plotDNA === "object") { data.plotDNA = patch.plotDNA; stats.push("跨世骨架"); }
+    if (patch.comedyAndBehaviorVault && typeof patch.comedyAndBehaviorVault === "object") { data.comedyAndBehaviorVault = patch.comedyAndBehaviorVault; stats.push("喜剧与回旋镖"); }
+    if (patch.activeChessboard && typeof patch.activeChessboard === "object") { data.activeChessboard = patch.activeChessboard; stats.push("活棋盘与欠账"); }
     if (patch._pipelineState && typeof patch._pipelineState === "object") data._pipelineState = Object.assign({}, data._pipelineState || {}, patch._pipelineState);
     if (patch.embeddedEngine && typeof patch.embeddedEngine === "object") { data.embeddedEngine = patch.embeddedEngine; stats.push("内置引擎"); }
     if (patch._agentBoot && typeof patch._agentBoot === "object") data._agentBoot = patch._agentBoot;
