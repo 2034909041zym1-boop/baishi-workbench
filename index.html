@@ -3309,7 +3309,7 @@ textarea { resize: vertical; min-height: 74px; }
   }
 
   function pickDynamicPairwise(targetTag, forceReroll) {
-    const chKey = `${(data.currentDraft && data.currentDraft.chapterNum) || ""}|${targetTag}`;
+    const chKey = `${(data.currentDraft && (data.currentDraft.num || data.currentDraft.chapterNum)) || ""}|${targetTag}`;
     if (!forceReroll && currentPairwisePicks.length >= 2 && currentPairwiseKey === chKey) return currentPairwisePicks;
     const cd = loadPwCooldown();
     const pickFrom = (arr, excludeIds) => {
