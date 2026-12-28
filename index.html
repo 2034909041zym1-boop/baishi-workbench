@@ -1395,7 +1395,7 @@ textarea { resize: vertical; min-height: 74px; }
     radarEditingIdx: -1,
     washScene: "auto",
     washSource: "bs",
-    washRange: "all",
+    washRange: "p1",
     washFullChapter: false,
     washQuery: "",
     washSearchBook: "all",
@@ -3270,19 +3270,19 @@ textarea { resize: vertical; min-height: 74px; }
 
   const BAISHI_PAIRWISE_EXAMPLES = [
     {
-      title: "示例 1（砍掉慢动作哑剧分镜 → 换回活人嘀咕与爽快推进）",
-      bad: "孟元缓缓从榻上起身，目光深沉地凝视着识海中的转轮石盘。估算着时辰，程老爷恐怕半个时辰内便会折返。他不再犹豫，翻身下地套上粗布短衣，沉声道：“姨，我要娶你，咱们现在就去求程老爷成全。”潘氏瞳孔微缩。僵持片刻后，潘氏颤抖着从枕下取出那个小木盒。孟元一把夺过揣入怀中，大步推门离去。",
-      good: "这都啥时候了？孟元估摸着，再有半个来时辰，程老爷就摸过来了！\n孟元抽身下地，抹了把身上汗，一边穿破衣，一边道：“姨，我要娶你！咱现在去找程老爷，他一定愿意成全咱俩！”\n“……啊？”潘氏都懵了，人被搞的不上不下就算了，还要被吓一跳！\n果然，又扯了几句，潘氏乖乖的取出枕头下的小木盒。\n孟元抢过小木盒揣到怀里，抬脚就走。"
+      title: "示例 1（清爽白描砍掉慢动作哑剧，绝不硬塞重口语调料）",
+      bad: "他蹲下身，放轻呼吸，贴着门缝细听，确认底下死寂一片后，小心翼翼地移开青砖、掀开一道窄缝，顺着木梯悄无声息地摸了下去。他抽出一把短刀，抵住锈钉缓缓一别，极轻的咔哒一声，锁扣松动半寸。",
+      good: "他绕到棚下听了一会儿，底下没动静，只有药草霉味里裹着一缕冷香。掀板下梯，梯脚那两坛生石灰还在原处。摸到榆木账箱前，切药小刀抵着锁扣一别，受潮发酥的木头“咔哒”一声便松了。"
     },
     {
-      title: "示例 2（砍掉工整总结报告 → 换回说书人白话与散淡文言混搭）",
-      bad: "接下来的一个半月里，他顶着烈日挑着草鞋草席走街串巷，可微薄的利润根本攒不下什么银子。但这一趟并非毫无收获——他终于看透了这个王朝腐朽的本质：豪强、贪官与帮派勾结在一起，底层百姓早已活不下去。由此他敏锐判断不出几年天下必将大乱，当务之急唯有习武自保。拿定主意后，他取出攒下的银两，仔细对比了几家武馆，最终拜入了霍家武馆门下。",
-      good: "织席贩履的利润太薄，竞争又大，孟元忙活了一个多月，没挣几个钱不说，还差点被人家一句“姨跟你说个话”给骗了去。\n不过好歹把县城、府城转了几圈，见识了底层百态，也摸透了淮安府与清平县的格局：上有豪强把持，中有狗吏敲骨，下有帮派吸髓，三者相互勾连，百姓竟至卖儿鬻女。\n从一县一府看一国，孟元得出结论：短则两三年，长则七八年，天下或有大变。\n先得有自保之力，别的再徐徐图之。\n说干就干，孟元取了卖身银，货比三家后，拜入霍家武馆。"
+      title: "示例 2（克制冷吐槽替代装深沉宣言与总结报告）",
+      bad: "别人只有一条命，赌不起。他有九十九世，若是连近在眼前的机缘都不敢掂量，跟上一世低眉顺眼替人作筏有何区别？由此他敏锐地意识到，必须立刻抓住机会，才能在这个乱世走出一条长生大道。",
+      good: "不拿最稳妥，可三两银子租屋习武撑不了几个月。拿了，异香难遮，揣在怀里跟夜里提灯差不多。\n沈长庚停了两息。\n别人只有一条命，赌不起。他有九十九条，总不能连眼皮底下的东西都不敢碰。"
     },
     {
-      title: "示例 3（砍掉端着讲大道理 → 换回松弛夹心对话与大实话）",
-      bad: "莫不从闻言眉头紧锁，眼神锐利地盯着贾覆冷声问道：“莫非背后还藏着什么见不得人的惊天阴谋？”贾覆轻笑一声，意味深长地将芭蕉扇背到身后，慢条斯理道：“莫兄多虑了。咱们修仙者与凡尘市井百姓本质上没有任何区别，无非手段多了些、活得久了些，归根结底不过是为了多活几年罢了。”",
-      good: "莫不从问道：“莫非有什么阴谋不能明说？”\n“莫兄，这世上哪有许多阴谋？”贾覆把芭蕉扇背到身后，“其实说白了，我辈修行之人，跟那凡俗市井小民，并无多少不同。也就多了些许神通，多见了几次春秋。他们不愁衣食后，就要更多的田，更多的地，更多的美人，再多活上几年。”\n他道：“我辈修士整日忙碌，有的蝇营狗苟，有的整日闭关，其实所求者，也不过是多活上几年罢了。”"
+      title: "示例 3（干净对话与反差留白，砍掉模板微动作）",
+      bad: "周三指闻言头也没抬，嘴角勾起一抹意味深长的笑，声音低沉而极具压迫感地道：“去吧，手脚利索些，顺带看看后门栓，别叫野猫钻进来。”话音落定，屋里气氛凝重了三分。",
+      good: "帘内暖烘烘的。周三指算盘没停，头也没抬：“去吧，顺带瞅眼后门栓，别叫野猫钻进来。”"
     }
   ];
 
@@ -3290,6 +3290,14 @@ textarea { resize: vertical; min-height: 74px; }
     const paras = String(draftText || "").split(/\n+/).map(p => p.trim()).filter(Boolean);
     if (uiState.washRange === "all" || paras.length < 6) {
       return { text: paras.join("\n\n"), label: "整章" };
+    }
+    if (uiState.washRange === "p1" || uiState.washRange === "p2" || uiState.washRange === "p3") {
+      const n = paras.length;
+      const c1 = Math.ceil(n / 3);
+      const c2 = Math.ceil((n * 2) / 3);
+      if (uiState.washRange === "p1") return { text: paras.slice(0, c1).join("\n\n"), label: `第1/3段(P1-P${c1})` };
+      if (uiState.washRange === "p2") return { text: paras.slice(c1, c2).join("\n\n"), label: `第2/3段(P${c1 + 1}-P${c2})` };
+      return { text: paras.slice(c2).join("\n\n"), label: `第3/3段(P${c2 + 1}-P${n})` };
     }
     const mid = Math.ceil(paras.length / 2);
     if (uiState.washRange === "first") {
@@ -3315,7 +3323,7 @@ textarea { resize: vertical; min-height: 74px; }
     lines.push("请先看透下面 3 组【平庸 AI 剧本稿 → 《百世修长生》真原文】的转化规律，再把最下面的【待洗粗稿】逐段翻译成同样的活人行文。");
     lines.push("铁律：");
     lines.push("1. 严禁增删剧情事件、严禁改动人物身份/生理设定/道具/信息差和因果顺序，只换“怎么说、怎么写”。");
-    lines.push("2. 砍掉慢动作电影分镜流水账和装深沉宣言，换成说书人白话与散淡文言交错（估摸着/说干就干/好歹/没法子/横竖）、保留夹心对话与长短段呼吸。");
+    lines.push("2. 砍掉慢动作电影分镜流水账、装深沉宣言和AI套词；保持清爽、克制、干脆利落的白描质感与淡淡冷幽默，绝不硬塞“估摸着/说干就干/横竖/好歹/没法子”等过浓说书口语。");
     lines.push("3. 放行自然低频词（笑道/叹道/淡淡道/冷哼一声/挑了挑眉），只输出洗稿后的纯净正文，不要输出任何开场白、说明或点评。");
     lines.push("");
     lines.push("================ 核心成对示范（请严格照这 3 组的转化手法洗稿） ================");
@@ -3529,10 +3537,13 @@ textarea { resize: vertical; min-height: 74px; }
             <strong style="font-size:12.5px;color:var(--primary);">🪄 Gemini 桌面端双窗洗稿</strong>
             <button class="btn btn-sm" id="btnCopyWindowA" title="零JSON污染：打包本章细纲+前两章+4维欠账雷达+硬事实，粘进窗口A出剧情粗稿">📝 复制粗稿包（窗口A）</button>
             <button class="btn btn-jade btn-sm" id="btnCopyWindowB" title="含3组成对AI→原著示范+同场景原文+当前粗稿，粘进全新窗口B洗遣词造句">✨ 复制成对洗稿包（窗口B）</button>
-            <select id="draftWashRange" title="分段洗稿（每次半章效果最活、不反弹AI味）">
-              <option value="all" ${uiState.washRange === "all" ? "selected" : ""}>范围：整章</option>
-              <option value="first" ${uiState.washRange === "first" ? "selected" : ""}>范围：前半段（推荐更活）</option>
-              <option value="second" ${uiState.washRange === "second" ? "selected" : ""}>范围：后半段（推荐更活）</option>
+            <select id="draftWashRange" title="推荐按 3 段切（每段约 800 字，防长文本注意力发散反弹 AI 味）">
+              <option value="p1" ${uiState.washRange === "p1" ? "selected" : ""}>切片：第1/3段（防发散推荐）</option>
+              <option value="p2" ${uiState.washRange === "p2" ? "selected" : ""}>切片：第2/3段</option>
+              <option value="p3" ${uiState.washRange === "p3" ? "selected" : ""}>切片：第3/3段</option>
+              <option value="first" ${uiState.washRange === "first" ? "selected" : ""}>切片：前半段</option>
+              <option value="second" ${uiState.washRange === "second" ? "selected" : ""}>切片：后半段</option>
+              <option value="all" ${uiState.washRange === "all" ? "selected" : ""}>切片：整章</option>
             </select>
             <select id="draftWashScene">${sceneOptions}</select>
             <select id="draftWashSource">
