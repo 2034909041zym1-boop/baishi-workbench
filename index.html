@@ -3268,23 +3268,63 @@ textarea { resize: vertical; min-height: 74px; }
     return lines.join("\n");
   }
 
-  const BAISHI_PAIRWISE_EXAMPLES = [
-    {
-      title: "示例 1（清爽白描砍掉慢动作哑剧，绝不硬塞重口语调料）",
-      bad: "他蹲下身，放轻呼吸，贴着门缝细听，确认底下死寂一片后，小心翼翼地移开青砖、掀开一道窄缝，顺着木梯悄无声息地摸了下去。他抽出一把短刀，抵住锈钉缓缓一别，极轻的咔哒一声，锁扣松动半寸。",
-      good: "他绕到棚下听了一会儿，底下没动静，只有药草霉味里裹着一缕冷香。掀板下梯，梯脚那两坛生石灰还在原处。摸到榆木账箱前，切药小刀抵着锁扣一别，受潮发酥的木头“咔哒”一声便松了。"
-    },
-    {
-      title: "示例 2（克制冷吐槽替代装深沉宣言与总结报告）",
-      bad: "别人只有一条命，赌不起。他有九十九世，若是连近在眼前的机缘都不敢掂量，跟上一世低眉顺眼替人作筏有何区别？由此他敏锐地意识到，必须立刻抓住机会，才能在这个乱世走出一条长生大道。",
-      good: "不拿最稳妥，可三两银子租屋习武撑不了几个月。拿了，异香难遮，揣在怀里跟夜里提灯差不多。\n沈长庚停了两息。\n别人只有一条命，赌不起。他有九十九条，总不能连眼皮底下的东西都不敢碰。"
-    },
-    {
-      title: "示例 3（干净对话与反差留白，砍掉模板微动作）",
-      bad: "周三指闻言头也没抬，嘴角勾起一抹意味深长的笑，声音低沉而极具压迫感地道：“去吧，手脚利索些，顺带看看后门栓，别叫野猫钻进来。”话音落定，屋里气氛凝重了三分。",
-      good: "帘内暖烘烘的。周三指算盘没停，头也没抬：“去吧，顺带瞅眼后门栓，别叫野猫钻进来。”"
-    }
+  const BAISHI_PAIRWISE_POOL = [
+    // 市井老六 (3)
+    { id: "BP-M1", tag: "市井老六", title: "砍慢动作哑剧·清爽推进", bad: "他蹲下身，放轻呼吸，贴着门缝细听，确认底下死寂一片后，小心翼翼移开青砖、掀开窄缝顺木梯摸下，抵住锈钉缓缓一别，极轻的咔哒一声锁扣松动。", good: "他绕到棚下听了一会儿，底下没动静，只有药草霉味里裹着一缕冷香。掀板下梯，摸到榆木账箱前，切药小刀抵着锁扣一别，受潮发酥的木头“咔哒”一声便松了。" },
+    { id: "BP-M2", tag: "市井老六", title: "克制冷吐槽替代宣言", bad: "别人只有一条命，赌不起。他有九十九世，若是连近在眼前的机缘都不敢掂量，跟上一世低眉顺眼替人作筏有何区别？由此他敏锐意识到必须抓住机会。", good: "不拿最稳妥，可三两银子租屋习武撑不了几个月。拿了，异香难遮，揣怀里跟夜里提灯差不多。\n沈长庚停了两息。\n别人只有一条命，赌不起。他有九十九条，总不能连眼皮底下的东西都不敢碰。" },
+    { id: "BP-M3", tag: "市井老六", title: "吃喝过场与算账一笔带过", bad: "热茶顺着喉咙滑下去，五脏六腑顿时暖和了三分，连日疲惫仿佛一扫而空。他在心里暗自盘算着接下来每一步精密的生存计划。", good: "他灌了两口热茶，把碗推开。\n怀里剩三两多散银、十来文铜钱和路引，明早能去城南打听武馆和活计。" },
+    // 权谋博弈 (3)
+    { id: "BP-P1", tag: "权谋博弈", title: "夹心对话与极简落点", bad: "陈太后眼神骤冷，声音充满压迫感地缓缓说道：“先生若是早死二十年便是国之重臣。”孟元心中一凛，表面却不动声色微笑答道：“开国功臣早已凋零，可老夫还健在。”", good: "“先帝早死，先生又有稳固国纲之功。”陈太后目光沉了下来，道：“先生若是早死二十年，便是国之重臣；若是早死十年，亦是国之柱石。”\n“是了。”孟元往前走了两步，道：“开国功臣早已凋零，可老夫还健在。”" },
+    { id: "BP-P2", tag: "权谋博弈", title: "极简大实话破局", bad: "老狐狸嘴角勾起意味深长的弧度，缓缓剖析道：“这哪是官府不愿管事，分明是因为银子不够用，背后盘根错节的利益链条大家心里再明白不过。”", good: "他把茶盏一放，笑了笑：\n“因为朝廷没钱。”\n没钱，所以没人，所以管不过来。至于钱去了哪儿？谁心里没数。" },
+    { id: "BP-P3", tag: "权谋博弈", title: "上位者淡定敲打", bad: "管事头也没抬，眼皮微垂，声音低沉极具压迫感地警告道：“在这座药庄里想要活命，你必须牢记两条铁律，那就是手脚干净、少看不该看的东西。”", good: "帘内暖烘烘的。掌柜算盘没停，头也没抬：“去吧，顺带瞅眼后门栓，别叫野猫钻进来。”" },
+    // 智斗反杀 (3)
+    { id: "BP-F1", tag: "智斗反杀", title: "利落冲突砍花哨前摇", bad: "班头气急败坏地嘶吼，刺耳竹哨顿时撕破夜空。那黑衣杀手心中一凛，硬生生逼退两名差役，飞身翻过西墙彻底消失在茫茫夜色之中。", good: "“贼子行凶！吹哨！”\n尖利的竹哨响遍半条街。那杀手连地窖边都没摸着，听见远处马蹄声近，低骂了声娘，虚晃一刀逼退差役，翻过西墙没入屋脊。" },
+    { id: "BP-F2", tag: "智斗反杀", title: "重伤写结果不写惨叫", bad: "刀光如闪电般划过，黑衣汉子瞳孔微缩，一股剧痛如潮水涌来，鲜血喷涌而出，浓重的铁锈味瞬间弥漫了整个狭窄的院落。", good: "短刀顺着肋下斜抹进去。\n那汉子闷哼一声，脚步一歪，刀尖磕在青砖上火星乱蹦，人已经软着往下滑。" },
+    { id: "BP-F3", tag: "智斗反杀", title: "借刀事了拂衣去", bad: "暗巷里的少年嘴角勾起冰冷弧度，心中暗自得意，心想自己兵不血刃便大获全胜，这一局堪称完美收官，随即转身潇洒融入夜色。", good: "沈长庚看完，退入暗影。\n没动手，没见血，二十文结了旧账。趁街面乱着，他径直往城南去了。" },
+    // 轮回转折 (3)
+    { id: "BP-L1", tag: "轮回转折", title: "极简物证写重活落差", bad: "推开后门，凛冽北风呼啸而来，他凝视着角落那口荒废古井，心中百感交集，上一世惨死的痛苦记忆如潮水般涌上心头。", good: "推门入后院，北风刮得脸疼。西墙根那口盖着石板的废井立在雪光里。\n沈长庚瞥了一眼。上一世他就在里头躺得冰凉。" },
+    { id: "BP-L2", tag: "轮回转折", title: "克制写岁月与告别", bad: "老妻临终前热泪盈眶，紧紧攥着他的手诉说着几十年相濡以沫的深情与不舍，令他心中悲痛欲绝、泪如雨下。", good: "六十二岁那年冬至，她拉着他的手，声音已经很轻：\n“灶房那缸腌菜，记得压块石板，落雪化了水要坏的。”\n沈长庚应了一声，握着她的手慢慢凉透。" },
+    { id: "BP-L3", tag: "轮回转折", title: "落地收尾禁电影金句", bad: "窗外北风呼啸，犬吠隐隐传来。这一夜回春堂彻底塌了，而他的第二世人生，也终于在这座边城正式落下了脚。", good: "他解下油布包，拿炕角棉絮再裹一层，塞进枕底最深处，枕着躺下。\n窗外风紧，东街隐约几声狗叫。他闭上了眼。" },
+    // 宗门仙途 (3)
+    { id: "BP-X1", tag: "宗门仙途", title: "稀松平常写出仙凡天堑", bad: "青衣修士周身磅礴灵压轰然爆发，天地仿佛凝固，随手一道毁天灭地的璀璨剑光硬生生将百余名一流武师屠戮殆尽，骇人听闻。", good: "风雪骤停。青衣人连正眼都没往下瞧，袖口轻轻一拂。\n一道青光贴着雪面掠过，很寻常的一下。\n山谷里百余精锐连同三名一流武师，半声惨叫都没传出来，雪地瞬间红了一大片。" },
+    { id: "BP-X2", tag: "宗门仙途", title: "凡俗窥仙的大实话", bad: "高人意味深长地感叹道，修仙界看似超凡脱俗、高高在上，实则本质上与凡尘俗世一样充满残酷的利益倾轧与尔虞我诈。", good: "“这世上哪有许多阴谋？”他把扇子背到身后，“说白了，修行人与市井小民并无不同。凡人不愁吃穿了要田要地，修士整日忙碌，所求也不过多活上几年。”" },
+    { id: "BP-X3", tag: "宗门仙途", title: "奇药隐患冷静白描", bad: "他低头凝视着怀中珍贵的奇草，既感到一阵狂喜，又隐隐生出几分担忧，深知这既是天大机缘，也是随时可能引火烧身的致命祸端。", good: "掌心贴着赤苓，心神反倒稳了些。\n可他并不轻松。腊月尚压不住异香，天暖后遇上懂行的人，反成指路明灯；奇药多带药毒，乱吃怕先把命烧干。" },
+    // 情感撩拨 / 荒诞吐槽 (3)
+    { id: "BP-C1", tag: "情感撩拨", title: "雪街擦肩不扰的宿命感", bad: "望着远处风雪中那道熟悉的十六岁少女身影，他心头剧震、百感交集，眼眶微微泛红，驻足凝望许久才忍痛转身离去。", good: "路过城南巷口布庄，十六岁的少女正哈着白气扫门前霜雪。\n沈长庚脚步停了半息，没出声，压低斗笠径直出了城门。" },
+    { id: "BP-C2", tag: "荒诞吐槽", title: "路人闲谈拍出沧桑", bad: "邻桌的茶客们纷纷交头接耳，叹气声此起彼伏，详细复述着几年前边城那场惨烈兵祸的来龙去脉，令他听得唏嘘不已。", good: "邻桌两个北境行商正啃着烧饼闲聊：“宁远县前些年遭了兵祸，城南半条街烧没了。倒是巷口布庄那家早早把闺女嫁去外县，躲过一劫。”\n沈长庚端碗的手停了停，抿口凉茶，搁下铜板起身走了。" },
+    { id: "BP-C3", tag: "荒诞吐槽", title: "抠门老卒俗人活话", bad: "老教头冷哼一声，神色严厉地训斥道：“少废话，武道一途吃不了苦趁早滚蛋，老夫这里可不养闲人！”", good: "老汉把碎银放后槽牙上咬出个浅印，才往怀里一揣：“银子够数。我只教拳架，出门惹了官司，别报老子名号。”" }
   ];
+
+  const PW_CD_KEY = "baishi_pw_cooldown_v1";
+  let currentPairwisePicks = [];
+  let currentPairwiseKey = "";
+
+  function loadPwCooldown() {
+    try { const arr = JSON.parse(safeGetStorage(PW_CD_KEY) || "[]"); return Array.isArray(arr) ? arr : []; } catch (e) { return []; }
+  }
+  function savePwCooldown(ids) {
+    const prev = loadPwCooldown().filter(x => !ids.includes(x));
+    const next = prev.concat(ids).slice(-10);
+    safeSetStorage(PW_CD_KEY, JSON.stringify(next));
+  }
+
+  function pickDynamicPairwise(targetTag, forceReroll) {
+    const chKey = `${(data.currentDraft && data.currentDraft.chapterNum) || ""}|${targetTag}`;
+    if (!forceReroll && currentPairwisePicks.length >= 2 && currentPairwiseKey === chKey) return currentPairwisePicks;
+    const cd = loadPwCooldown();
+    const pickFrom = (arr, excludeIds) => {
+      const fresh = arr.filter(x => !excludeIds.includes(x.id) && !cd.includes(x.id));
+      const pool = fresh.length ? fresh : arr.filter(x => !excludeIds.includes(x.id));
+      return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+    };
+    const sameTag = BAISHI_PAIRWISE_POOL.filter(x => x.tag === targetTag);
+    const p1 = pickFrom(sameTag.length ? sameTag : BAISHI_PAIRWISE_POOL, []);
+    const p2 = pickFrom(BAISHI_PAIRWISE_POOL.filter(x => x.tag !== (p1 ? p1.tag : "")), p1 ? [p1.id] : []);
+    const p3 = pickFrom(BAISHI_PAIRWISE_POOL.filter(x => x.tag !== (p1 ? p1.tag : "") && x.tag !== (p2 ? p2.tag : "")), [p1 && p1.id, p2 && p2.id].filter(Boolean));
+    currentPairwisePicks = [p1, p2, p3].filter(Boolean);
+    currentPairwiseKey = chKey;
+    return currentPairwisePicks;
+  }
 
   function sliceDraftByWashRange(draftText) {
     const paras = String(draftText || "").split(/\n+/).map(p => p.trim()).filter(Boolean);
@@ -3326,12 +3366,14 @@ textarea { resize: vertical; min-height: 74px; }
     lines.push("2. 砍掉慢动作电影分镜流水账、装深沉宣言和AI套词；保持清爽、克制、干脆利落的白描质感与淡淡冷幽默，绝不硬塞“估摸着/说干就干/横竖/好歹/没法子”等过浓说书口语。");
     lines.push("3. 放行自然低频词（笑道/叹道/淡淡道/冷哼一声/挑了挑眉），只输出洗稿后的纯净正文，不要输出任何开场白、说明或点评。");
     lines.push("");
-    lines.push("================ 核心成对示范（请严格照这 3 组的转化手法洗稿） ================");
-    BAISHI_PAIRWISE_EXAMPLES.forEach(ex => {
-      lines.push(`\n【${ex.title}】`);
+    const pwExamples = pickDynamicPairwise(targetTag, false);
+    lines.push("================ 本次动态轮换示范（18组池中按戏型抽3组 · 只学白描节奏，严禁机械照搬特定句式或拟声词！） ================");
+    pwExamples.forEach((ex, i) => {
+      lines.push(`\n【示例 ${i + 1} · ${ex.tag} · ${ex.title}】`);
       lines.push(`输入（平庸 AI 稿）：\n${ex.bad}`);
-      lines.push(`输出（《百世修长生》真原文）：\n${ex.good}`);
+      lines.push(`输出（清爽白描行文）：\n${ex.good}`);
     });
+    savePwCooldown(pwExamples.map(x => x.id));
     lines.push("");
     lines.push(`【本场戏型：${targetTag} · 核心规矩】`);
     (kit.hardRules || []).forEach((r, i) => lines.push(`${i + 1}. ${r}`));
@@ -4011,8 +4053,11 @@ textarea { resize: vertical; min-height: 74px; }
     });
     document.getElementById("btnDraftReroll").addEventListener("click", () => {
       pickBenchmarkSamples(true);
+      const det = detectDraftBsScene();
+      const tTag = uiState.washScene === "auto" ? det.primary : uiState.washScene;
+      const pw = pickDynamicPairwise(tTag, true);
       updateDraftSampleStrip();
-      showToast("已从整本书库重新捞取一批未重复样本");
+      showToast(`已从全书与18组示范池重新抽样（示范：${pw.map(x => x.title).join(" / ")}）`);
     });
 
     if (uiState.provOpen) renderProvenanceLens();
@@ -4286,11 +4331,19 @@ textarea { resize: vertical; min-height: 74px; }
       uiState.washFullChapter = e.target.checked; renderWash(root);
     });
     document.getElementById("btnWashReroll").addEventListener("click", () => {
-      pickBenchmarkSamples(true); renderWash(root); showToast("已重新捞取一批未重复样本");
+      pickBenchmarkSamples(true);
+      const det = detectDraftBsScene();
+      const tTag = uiState.washScene === "auto" ? det.primary : uiState.washScene;
+      const pw = pickDynamicPairwise(tTag, true);
+      renderWash(root);
+      showToast(`已重新抽样（示范：${pw.map(x => x.title).join(" / ")}）`);
     });
     document.getElementById("btnWashResetCd").addEventListener("click", async () => {
       benchmarkCooldown = { bs: [], ext: [] };
       await idbSet(IDB_BM_COOLDOWN_KEY, benchmarkCooldown);
+      safeSetStorage(PW_CD_KEY, "[]");
+      currentPairwisePicks = [];
+      currentPairwiseKey = "";
       renderWash(root); showToast("已重置防重冷却记录");
     });
     document.getElementById("btnWashCopyA").addEventListener("click", () => {
